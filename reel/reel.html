@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="kk"><head><meta charset="utf-8">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:720px;height:1280px;overflow:hidden;background:#0b0a09;font-family:Inter,sans-serif;color:#f4efe9}
+#stage{position:absolute;inset:0;background:radial-gradient(120% 70% at 50% 30%,#2a1d14 0%,#0b0a09 70%)}
+.glow{position:absolute;left:50%;top:38%;width:900px;height:900px;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(255,106,26,.16),transparent 60%)}
+.scene{position:absolute;inset:0;display:none}
+.win{position:absolute;left:48px;right:48px;top:150px;background:#1a1614;border:1px solid #2e2724;border-radius:22px;box-shadow:0 30px 80px rgba(0,0,0,.6);overflow:hidden}
+.bar{display:flex;align-items:center;gap:10px;padding:16px 20px;border-bottom:1px solid #2a2320;font-size:19px;color:#9c918a}
+.dot{width:13px;height:13px;border-radius:50%}
+.bar b{color:#f4efe9;font-weight:600}
+.logo{width:22px;height:22px;border-radius:6px;background:#ff6a1a;color:#000;font-weight:800;font-size:14px;display:grid;place-items:center}
+.body{padding:28px 30px 34px}
+.lbl{font-size:18px;color:#8a7f78;text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px}
+.big{font-size:92px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.org{color:#ff6a1a}
+.row{display:flex;justify-content:space-between;align-items:center;padding:16px 0;border-bottom:1px solid #2a2320;font-size:26px}
+.row:last-child{border:0}
+.tag{position:absolute;background:#ff6a1a;color:#140a03;font-weight:900;font-size:40px;padding:10px 22px;border-radius:12px;border:3px solid #ffb07a;text-transform:uppercase;letter-spacing:.01em}
+.title{position:absolute;left:0;right:0;text-align:center;font-weight:900;text-transform:uppercase;line-height:1.02}
+.card{display:flex;gap:22px;align-items:flex-start;padding:22px;border-radius:16px;background:#221c19;border:1px solid #352c28;margin-bottom:18px}
+.num{flex:none;width:58px;height:58px;border-radius:14px;background:#ff6a1a;color:#140a03;font-weight:900;font-size:32px;display:grid;place-items:center}
+.card h3{font-size:32px;font-weight:800;margin-bottom:6px}
+.card p{font-size:23px;color:#b3a79f;line-height:1.3}
+.x{color:#ff4d3d}.ok{color:#5fd47a}
+.bub{padding:16px 20px;border-radius:20px;font-size:25px;max-width:80%;margin-bottom:14px;line-height:1.3}
+.in{background:#2a2422}.out{background:#ff6a1a;color:#140a03;margin-left:auto;font-weight:600}
+.time{font-size:17px;color:#8a7f78;margin:-6px 0 14px}
+#subs{position:absolute;left:40px;right:40px;bottom:190px;text-align:center;font-weight:800;font-size:46px;text-transform:uppercase;line-height:1.15;text-shadow:0 4px 20px rgba(0,0,0,.9)}
+#subs span{display:inline-block;margin:0 7px}
+#subs .on{color:#ff6a1a}
+#subs .off{color:#7d726b}
+#handle{position:absolute;left:0;right:0;bottom:70px;text-align:center;font-size:24px;color:#8a7f78;font-weight:600;letter-spacing:.02em}
+.ava{position:absolute;width:150px;height:150px;border-radius:50%;background:linear-gradient(145deg,#ff8a45,#c2410c);display:grid;place-items:center;font-size:68px;border:5px solid #1a1614;box-shadow:0 10px 40px rgba(255,106,26,.35)}
+.bars{display:flex;align-items:flex-end;gap:14px;height:230px;margin-top:18px}
+.bars div{flex:1;border-radius:10px 10px 4px 4px;background:#3a302b}
+</style></head><body>
+<div id="stage"><div class="glow"></div>
+
+<!-- S1: hook spend -->
+<div class="scene" id="s1">
+  <div class="win" style="top:200px">
+    <div class="bar"><span class="dot" style="background:#ff5f57"></span><span class="dot" style="background:#febc2e"></span><span class="dot" style="background:#28c840"></span>&nbsp;<span class="logo">T</span><b>таргет-жүйе</b>· Ads Manager</div>
+    <div class="body">
+      <div class="lbl">Жарнамаға жұмсалды</div>
+      <div class="big"><span id="spend">0</span> ₸</div>
+      <div style="height:26px"></div>
+      <div class="row"><span>Көрулер</span><b id="reach">0</b></div>
+      <div class="row"><span>Басулар</span><b id="clicks">0</b></div>
+      <div class="row"><span>Клиенттер</span><b class="x" id="leads" style="font-size:40px">0</b></div>
+    </div>
+  </div>
+  <div class="tag" id="t1" style="right:60px;top:740px;transform:rotate(-4deg)">Клиент — 0</div>
+</div>
+
+<!-- S2: not targeting -->
+<div class="scene" id="s2">
+  <div class="title" id="s2a" style="top:330px;font-size:84px">Мәселе</div>
+  <div class="title" id="s2b" style="top:430px;font-size:84px"><span class="org">таргетте</span></div>
+  <div class="title" id="s2c" style="top:530px;font-size:84px">емес</div>
+  <div class="ava" id="ava2" style="left:285px;top:720px">🙋‍♀️</div>
+</div>
+
+<!-- S3: three reasons -->
+<div class="scene" id="s3">
+  <div class="win" style="top:150px">
+    <div class="bar"><span class="dot" style="background:#ff5f57"></span><span class="dot" style="background:#febc2e"></span><span class="dot" style="background:#28c840"></span>&nbsp;<span class="logo">T</span><b>таргет-жүйе</b>· Аудит</div>
+    <div class="body">
+      <div class="card" id="c1"><div class="num">1</div><div><h3>Әлсіз оффер</h3><p>«Бізде сапалы қызмет» — бұл оффер емес. Нақты пайда мен сан керек.</p></div></div>
+      <div class="card" id="c2"><div class="num">2</div><div><h3>Профиль сатпайды</h3><p>Шапкада не істейтініңіз, баға мен отзыв жоқ.</p></div></div>
+      <div class="card" id="c3"><div class="num">3</div><div><h3>Директ кеш жауап береді</h3><p>Клиент 5 минут күтеді. 3 сағат емес.</p></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- S4: direct chat -->
+<div class="scene" id="s4">
+  <div class="win" style="top:170px">
+    <div class="bar"><span class="dot" style="background:#ff5f57"></span><span class="dot" style="background:#febc2e"></span><span class="dot" style="background:#28c840"></span>&nbsp;<span class="logo">T</span><b>таргет-жүйе</b>· Директ</div>
+    <div class="body">
+      <div class="bub in" id="m1">Сәлеметсіз бе! Бағасы қанша?</div>
+      <div class="time" id="m1t">10:02</div>
+      <div class="bub out" id="m2">Сәлеметсіз бе! Директке жазыңыз 🙂</div>
+      <div class="time" id="m2t" style="text-align:right"><span class="x">13:17 · 3 сағаттан кейін</span></div>
+      <div class="bub in" id="m3" style="color:#8a7f78">Рақмет, басқа жерден алдым</div>
+    </div>
+  </div>
+  <div class="tag" id="t4" style="left:70px;top:820px;transform:rotate(3deg)">Клиент кетті</div>
+</div>
+
+<!-- S5: result after fix -->
+<div class="scene" id="s5">
+  <div class="win" style="top:170px">
+    <div class="bar"><span class="dot" style="background:#ff5f57"></span><span class="dot" style="background:#febc2e"></span><span class="dot" style="background:#28c840"></span>&nbsp;<span class="logo">T</span><b>таргет-жүйе</b>· Түзетуден кейін</div>
+    <div class="body">
+      <div class="lbl">Сол 100 000 ₸ бюджет</div>
+      <div class="big"><span class="ok" id="leads2">0</span> <span style="font-size:48px">клиент</span></div>
+      <div class="bars"><div id="b1"></div><div id="b2"></div><div id="b3"></div><div id="b4"></div><div id="b5"></div><div id="b6"></div><div id="b7"></div></div>
+    </div>
+  </div>
+  <div class="tag" id="t5" style="right:60px;top:740px;transform:rotate(-3deg)">Таргет сол күйі</div>
+</div>
+
+<!-- S6: CTA -->
+<div class="scene" id="s6">
+  <div class="title" id="s6a" style="top:250px;font-size:50px;color:#b3a79f">Комментке жазыңыз</div>
+  <div class="title" id="s6b" style="top:330px"><span class="tag" style="position:relative;display:inline-block;font-size:110px;padding:18px 44px;transform:rotate(-3deg)">АУДИТ</span></div>
+  <div class="title" id="s6c" style="top:560px;font-size:44px;line-height:1.2;text-transform:none;font-weight:800">Профиліңізді<br><span class="org">тегін</span> тексеріп берем</div>
+  <div class="ava" id="ava6" style="left:285px;top:760px">👋</div>
+</div>
+
+<div id="subs"></div>
+<div id="handle">@ulpan_maratqyzy · таргетолог</div>
+</div>
+
+<script>
+const S=[['s1',0,5.2],['s2',5.2,8.4],['s3',8.4,17.6],['s4',17.6,22.6],['s5',22.6,26.6],['s6',26.6,31]];
+const SUBS=[[0.3,'таргетке 100 мың салдыңыз'],[2.6,'клиент нөл ме?'],[5.4,'мәселе таргетте емес'],[8.4,'үш себеп'],[9.6,'бірінші әлсіз оффер'],[12.4,'екінші профиль сатпайды'],[15.0,'үшінші директ кеш жауап береді'],[17.8,'клиент үш сағат күтпейді'],[20.4,'ол басқа жерден алады'],[22.6,'осыны түзетсеңіз'],[23.8,'сол бюджетпен 18 клиент'],[26.8,'комментке аудит деп жазыңыз'],[28.8,'профиліңізді тегін тексерем'],[30.8,'']];
+window.CH=SUBS.slice(0,-1).map((x,i)=>({t0:x[0],t1:SUBS[i+1][0],text:x[1]}));
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const eo=x=>1-Math.pow(1-cl(x),3);
+const pop=x=>{x=cl(x);return x<1?1+Math.sin(x*Math.PI)*0.12*(1-x)+(eo(x)-1)*0.4:1};
+const $=id=>document.getElementById(id);
+function inn(el,p,dy=40){el.style.opacity=eo(p);el.style.transform=(el.dataset.base||'')+` translateY(${(1-eo(p))*dy}px) scale(${0.94+0.06*eo(p)})`;}
+function fmt(n){return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,' ')}
+document.querySelectorAll('.tag').forEach(e=>e.dataset.base=e.style.transform||'');
+function render(t){
+ for(const [id,a,b] of S){const el=$(id);const on=t>=a&&t<b;el.style.display=on?'block':'none';
+  if(on){const fi=eo((t-a)/0.35),fo=cl((b-t)/0.25);el.style.opacity=Math.min(fi,fo);}}
+ // s1
+ inn(document.querySelector('#s1 .win'),(t-0)/0.5);
+ $('spend').textContent=fmt(100000*eo((t-0.4)/1.6));
+ $('reach').textContent=fmt(48210*eo((t-0.8)/1.6));
+ $('clicks').textContent=fmt(912*eo((t-1.0)/1.6));
+ inn($('t1'),(t-2.6)/0.3,-30);
+ // s2
+ inn($('s2a'),(t-5.4)/0.3);inn($('s2b'),(t-5.8)/0.3);inn($('s2c'),(t-6.2)/0.3);inn($('ava2'),(t-6.6)/0.4,60);
+ // s3
+ inn(document.querySelector('#s3 .win'),(t-8.4)/0.4);
+ inn($('c1'),(t-9.6)/0.35,30);inn($('c2'),(t-12.4)/0.35,30);inn($('c3'),(t-15.0)/0.35,30);
+ // s4
+ inn(document.querySelector('#s4 .win'),(t-17.6)/0.4);
+ inn($('m1'),(t-17.9)/0.3,20);inn($('m1t'),(t-18.0)/0.3,10);
+ inn($('m2'),(t-19.3)/0.3,20);inn($('m2t'),(t-19.4)/0.3,10);
+ inn($('m3'),(t-20.6)/0.3,20);inn($('t4'),(t-21.2)/0.3,-30);
+ // s5
+ inn(document.querySelector('#s5 .win'),(t-22.6)/0.4);
+ $('leads2').textContent=Math.round(18*eo((t-23.2)/1.8));
+ [20,32,28,45,58,70,92].forEach((h,i)=>{const b=$('b'+(i+1));const p=eo((t-23.2-i*0.12)/0.6);b.style.height=(h*p)+'%';b.style.background=i>3?'#ff6a1a':'#5a4a40'});
+ inn($('t5'),(t-25.0)/0.3,-30);
+ // s6
+ inn($('s6a'),(t-26.8)/0.3);inn($('s6b'),(t-27.1)/0.35,-40);inn($('s6c'),(t-28.9)/0.35);inn($('ava6'),(t-29.4)/0.4,60);
+ // subs
+ const c=CH.find(c=>t>=c.t0&&t<c.t1);const sb=$('subs');
+ if(!c){sb.innerHTML='';return}
+ const w=c.text.split(' ');const d=(c.t1-c.t0)*0.85/w.length;
+ sb.innerHTML=w.map((x,i)=>{const s=c.t0+i*d;return `<span class="${t>=s?(t<s+d?'on':''):'off'}" style="opacity:${t>=s?1:.35}">${x}</span>`}).join('');
+}
+window.render=render;render(0);
+</script></body></html>
