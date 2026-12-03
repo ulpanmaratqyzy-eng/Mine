@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="kk"><head><meta charset="utf-8">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:720px;height:1280px;overflow:hidden;background:#0b0a09;font-family:Inter,sans-serif;color:#f4efe9}
+#stage{position:absolute;inset:0;background:radial-gradient(120% 70% at 50% 30%,#2a1d14 0%,#0b0a09 70%)}
+.glow{position:absolute;left:50%;top:38%;width:900px;height:900px;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(255,106,26,.16),transparent 60%)}
+.scene{position:absolute;inset:0;display:none}
+.win{position:absolute;left:48px;right:48px;top:150px;background:#1a1614;border:1px solid #2e2724;border-radius:22px;box-shadow:0 30px 80px rgba(0,0,0,.6);overflow:hidden}
+.bar{display:flex;align-items:center;gap:10px;padding:16px 20px;border-bottom:1px solid #2a2320;font-size:19px;color:#9c918a}
+.dot{width:13px;height:13px;border-radius:50%}
+.bar b{color:#f4efe9;font-weight:600}
+.logo{width:22px;height:22px;border-radius:6px;background:#ff6a1a;color:#000;font-weight:800;font-size:14px;display:grid;place-items:center}
+.body{padding:26px 28px 30px}
+.lbl{font-size:18px;color:#8a7f78;text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px}
+.org{color:#ff6a1a}.ok{color:#5fd47a}.x{color:#ff4d3d}.mut{color:#8a7f78}
+.tag{position:absolute;background:#ff6a1a;color:#140a03;font-weight:900;font-size:40px;padding:10px 22px;border-radius:12px;border:3px solid #ffb07a;text-transform:uppercase}
+.title{position:absolute;left:0;right:0;text-align:center;font-weight:900;text-transform:uppercase;line-height:1.02}
+.day{display:flex;gap:18px;align-items:center;padding:13px 0;border-bottom:1px solid #2a2320;font-size:25px}
+.day:last-child{border:0}
+.dn{flex:none;width:92px;font-weight:800;color:#ff6a1a;font-size:22px;text-transform:uppercase}
+.chk{flex:none;width:34px;height:34px;border-radius:50%;background:#ff6a1a;color:#140a03;display:grid;place-items:center;font-weight:900;font-size:20px}
+.li{display:flex;gap:18px;align-items:center;padding:16px 0;font-size:28px;font-weight:600}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.col{background:#221c19;border:1px solid #352c28;border-radius:16px;padding:20px}
+.col h4{font-size:24px;margin-bottom:14px;text-transform:uppercase;letter-spacing:.04em}
+.col p{font-size:22px;line-height:1.35;margin-bottom:10px}
+.col.hi{border-color:#ff6a1a;background:#2a1c13}
+.pin{width:120px;height:120px;margin:0 auto;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#ff6a1a;display:grid;place-items:center}
+.pin i{width:44px;height:44px;border-radius:50%;background:#140a03;display:block}
+#subs{position:absolute;left:40px;right:40px;bottom:190px;text-align:center;font-weight:800;font-size:46px;text-transform:uppercase;line-height:1.15;text-shadow:0 4px 20px rgba(0,0,0,.9)}
+#subs span{display:inline-block;margin:0 7px}
+#subs .on{color:#ff6a1a}
+#handle{position:absolute;left:0;right:0;bottom:70px;text-align:center;font-size:24px;color:#8a7f78;font-weight:600}
+.ava{position:absolute;width:150px;height:150px;border-radius:50%;background:linear-gradient(145deg,#ff8a45,#c2410c);display:grid;place-items:center;font-size:68px;border:5px solid #1a1614;box-shadow:0 10px 40px rgba(255,106,26,.35)}
+.btn{display:inline-block;background:#f4efe9;color:#140a03;font-weight:900;font-size:34px;padding:20px 40px;border-radius:16px;text-transform:uppercase}
+</style></head><body>
+<div id="stage"><div class="glow"></div><div id="scenes"></div>
+<div id="subs"></div><div id="handle">@ulpan_maratqyzy · таргетолог</div></div>
+<script>
+const W=(t,inner,top=150)=>`<div class="win" style="top:${top}px"><div class="bar"><span class="dot" style="background:#ff5f57"></span><span class="dot" style="background:#febc2e"></span><span class="dot" style="background:#28c840"></span>&nbsp;<span class="logo">T</span><b>таргет-курс</b>· ${t}</div><div class="body">${inner}</div></div>`;
+const CTA=(a)=>`
+ <div class="title" data-in="${a+.2}" style="top:220px;font-size:46px;color:#b3a79f">Директке жазыңыз</div>
+ <div class="title" data-in="${a+.5}" data-dy="-40" style="top:300px"><span class="tag" style="position:relative;display:inline-block;font-size:110px;padding:18px 44px;transform:rotate(-3deg)">ОҚУ</span></div>
+ <div class="title" data-in="${a+1.6}" style="top:530px;font-size:42px;line-height:1.25;text-transform:none;font-weight:800">Бағдарлама мен бағаны<br><span class="org">жеке</span> жіберемін</div>
+ <div class="title" data-in="${a+2.4}" style="top:700px;font-size:30px;text-transform:none;font-weight:700;color:#b3a79f">📍 Астана · оффлайн · 7 күн</div>`;
+const V={
+// ---------- 1: 7 күнде мамандық ----------
+1:{dur:22,scenes:[[0,4.2,`
+ <div class="title" data-in="0.1" style="top:250px;font-size:60px">Жаңа мамандық</div>
+ <div class="title" data-in="0.5" data-dy="-40" style="top:330px;font-size:300px;color:#ff6a1a;letter-spacing:-.04em"><span data-count="7" data-cf="0.5" data-cd="1.2">0</span></div>
+ <div class="title" data-in="1.6" style="top:640px;font-size:80px">күнде</div>
+ <div class="tag" data-in="2.4" data-dy="-30" style="right:70px;top:150px;transform:rotate(4deg);font-size:32px">Оффлайн · Астана</div>`],
+ [4.2,13.4,W('Бағдарлама',`
+ <div class="day" data-in="4.6"><span class="dn">1 күн</span>Таргет деген не, Ads Manager</div>
+ <div class="day" data-in="5.8"><span class="dn">2 күн</span>Бизнес-аккаунт, пиксель, баптау</div>
+ <div class="day" data-in="7.0"><span class="dn">3 күн</span>Аудитория және оффер</div>
+ <div class="day" data-in="8.2"><span class="dn">4 күн</span>Креатив: видео мен мәтін</div>
+ <div class="day" data-in="9.4"><span class="dn">5 күн</span>Жарнаманы өзіңіз қосасыз</div>
+ <div class="day" data-in="10.6"><span class="dn">6 күн</span>Аналитика, есеп, оңтайландыру</div>
+ <div class="day" data-in="11.8"><span class="dn">7 күн</span><b class="org">Клиент табу және бағалау</b></div>`,140)],
+ [13.4,17.6,`
+ <div class="title" data-in="13.6" style="top:260px;font-size:62px">Видеосабақ емес</div>
+ <div class="title" data-in="14.4" style="top:350px;font-size:62px"><span class="org">тірі адам</span></div>
+ <div class="title" data-in="15.2" style="top:440px;font-size:62px">жаныңызда</div>
+ <div class="ava" data-in="15.8" data-dy="60" style="left:285px;top:600px">👩‍🏫</div>`],
+ [17.6,22.2,CTA(17.6)]],
+ subs:[[0.2,'7 күнде жаңа мамандық'],[2.2,'оффлайн Астанада'],[4.4,'бірінші күн Ads Manager'],[6.8,'үшінші күн аудитория мен оффер'],[9.2,'бесінші күн жарнаманы өзіңіз қосасыз'],[11.6,'жетінші күн клиент табу'],[13.6,'видеосабақ емес тірі адам жаныңызда'],[17.8,'директке оқу деп жазыңыз'],[20.4,'Астана оффлайн 7 күн'],[22.2,'']]},
+// ---------- 2: онлайн курс бітірдің бе? ----------
+2:{dur:23,scenes:[[0,5,`
+ <div class="title" data-in="0.1" style="top:230px;font-size:64px">Онлайн курс</div>
+ <div class="title" data-in="0.6" style="top:310px;font-size:64px">сатып алдыңыз</div>
+ <div class="title" data-in="1.4" style="top:430px;font-size:46px;color:#b3a79f;text-transform:none;font-weight:800">Аяғына дейін көрдіңіз бе?</div>
+ <div class="title" data-in="2.6" style="top:540px;font-size:120px;color:#ff4d3d">?</div>
+ <div class="title" data-in="3.0" style="top:690px;font-size:30px;color:#8a7f78;text-transform:none;font-weight:600">Ал жарнама әлі қосылған жоқ па?</div>`],
+ [5,15.6,W('Салыстыру',`
+ <div class="cmp">
+  <div class="col" data-in="5.4"><h4 class="mut">Онлайн</h4>
+   <p data-in="6.4">😴 Видеоны кейін көрем</p><p data-in="7.6">❓ Сұрақ — чатта, жауап — ертең</p><p data-in="8.8">🤷 Кабинетті өзіңіз ашасыз</p></div>
+  <div class="col hi" data-in="10"><h4 class="org">Оффлайн</h4>
+   <p data-in="10.8">🔥 7 күн, бәрі сыныпта</p><p data-in="12">🙋 Сұрақ — сол мезетте</p><p data-in="13.2">✅ Жарнаманы бірге қосамыз</p></div>
+ </div>`,180)],
+ [15.6,23.2,CTA(15.6)]],
+ subs:[[0.2,'онлайн курс сатып алдыңыз'],[1.4,'аяғына дейін көрдіңіз бе'],[3.0,'жарнама әлі қосылған жоқ па'],[5.4,'онлайнда видеоны кейін көрем дейсіз'],[7.6,'сұраққа жауап ертең келеді'],[10,'оффлайнда жеті күн бәрі сыныпта'],[12.4,'жарнаманы бірге қосамыз'],[15.8,'директке оқу деп жазыңыз'],[18.8,'бағдарлама мен бағаны жіберемін'],[23.2,'']]},
+// ---------- 3: курстан кейін не боласыз ----------
+3:{dur:21,scenes:[[0,4.4,`
+ <div class="title" data-in="0.1" style="top:260px;font-size:56px">1 аптадан кейін</div>
+ <div class="title" data-in="0.7" style="top:340px;font-size:56px">сіз</div>
+ <div class="title" data-in="1.3" data-dy="-40" style="top:430px;font-size:96px"><span class="tag" style="position:relative;display:inline-block;font-size:60px;transform:rotate(-3deg)">таргетологсыз</span></div>
+ <div class="pin" data-in="2.4" data-dy="40" style="position:absolute;left:300px;top:700px"><i></i></div>`],
+ [4.4,13.6,W('7-күннің соңында',`
+ <div class="li" data-in="4.8"><span class="chk">✓</span>Ads Manager-ді толық білесіз</div>
+ <div class="li" data-in="6.6"><span class="chk">✓</span>Жарнаманы өзіңіз қосасыз</div>
+ <div class="li" data-in="8.4"><span class="chk">✓</span>Нәтижені оқып, түзете аласыз</div>
+ <div class="li" data-in="10.2"><span class="chk">✓</span>Бірінші клиентті қайдан табу керегін білесіз</div>
+ <div class="li" data-in="12.0"><span class="chk">✓</span>Өз бизнесіңізге де қолданасыз</div>`,200)],
+ [13.6,21.2,CTA(13.6)]],
+ subs:[[0.2,'бір аптадан кейін сіз таргетологсыз'],[2.8,'Астанада оффлайн'],[4.8,'Ads Manager-ді толық білесіз'],[6.6,'жарнаманы өзіңіз қосасыз'],[8.4,'нәтижені оқып түзетесіз'],[10.2,'бірінші клиентті табасыз'],[12.0,'өз бизнесіңізге де'],[13.8,'директке оқу деп жазыңыз'],[17.4,'бағдарлама мен бағаны жіберемін'],[21.2,'']]}
+};
+const v=V[new URLSearchParams(location.search).get('v')||1];
+window.DUR=v.dur;
+const sc=document.getElementById('scenes');
+v.scenes.forEach(([a,b,h],i)=>{const d=document.createElement('div');d.className='scene';d.dataset.a=a;d.dataset.b=b;d.innerHTML=h;sc.appendChild(d)});
+const CH=v.subs.slice(0,-1).map((x,i)=>({t0:x[0],t1:v.subs[i+1][0],text:x[1]}));
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),eo=x=>1-Math.pow(1-cl(x),3);
+document.querySelectorAll('[data-in]').forEach(e=>e.dataset.base=e.style.transform||'');
+document.querySelectorAll('.win').forEach(e=>{if(!e.dataset.in){const s=e.closest('.scene');e.dataset.in=+s.dataset.a+0.05;e.dataset.base=''}});
+function render(t){
+ document.querySelectorAll('.scene').forEach(s=>{const a=+s.dataset.a,b=+s.dataset.b,on=t>=a&&t<b;s.style.display=on?'block':'none';if(on)s.style.opacity=Math.min(eo((t-a)/0.35),cl((b-t)/0.25))});
+ document.querySelectorAll('[data-in]').forEach(e=>{const p=eo((t-e.dataset.in)/0.35),dy=+(e.dataset.dy||40);e.style.opacity=p;e.style.transform=e.dataset.base+` translateY(${(1-p)*dy}px) scale(${0.94+0.06*p})`});
+ document.querySelectorAll('[data-count]').forEach(e=>{e.textContent=Math.round(e.dataset.count*eo((t-e.dataset.cf)/e.dataset.cd))+(e.dataset.suf||'')});
+ const c=CH.find(c=>t>=c.t0&&t<c.t1),sb=document.getElementById('subs');
+ if(!c){sb.innerHTML='';return}
+ const w=c.text.split(' '),d=(c.t1-c.t0)*0.85/w.length;
+ sb.innerHTML=w.map((x,i)=>{const s=c.t0+i*d;return `<span class="${t>=s&&t<s+d?'on':''}" style="opacity:${t>=s?1:.35}">${x}</span>`}).join('');
+}
+window.render=render;render(0);
+</script></body></html>
