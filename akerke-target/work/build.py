@@ -159,7 +159,13 @@ def build(name, spec):
         fc.append(f"[{last}][{idx}:v]overlay=0:0:enable='between(t,{a:.2f},{b:.2f})'[o{j}]")
         last = f"o{j}"
     k = n + len(pngs)
-    args += ["-i", os.path.join(ROOT,"pad.wav")]
+    mus = spec.get("music")  # (file, offset_sec, gain)
+    if mus:
+        args += ["-ss", str(mus[1]), "-i", os.path.join(ROOT, mus[0])]
+    else:
+        args += ["-i", os.path.join(ROOT,"pad.wav")]
+    g_bg = mus[2] if mus else 0.35
+    g_solo = mus[2] if mus else 3.6
     if spec.get("vo"):
         vo_in = []
         vol = spec.get("vo_list") or [(VO_FILES[i], a) for i,(a,_) in enumerate(VO_T)]
@@ -169,10 +175,10 @@ def build(name, spec):
             fc.append(f"[{k+1+i}:a]aresample=44100,adelay={ms}|{ms},apad=whole_dur={total}[v{i}]")
             vo_in.append(f"[v{i}]")
         fc.append("".join(vo_in) + f"amix=inputs={len(vo_in)}:normalize=0,volume=2.0[vo]")
-        fc.append(f"[{k}:a]atrim=duration={total},volume=0.35,afade=t=out:st={total-1.5}:d=1.5[bg]")
+        fc.append(f"[{k}:a]atrim=duration={total},volume={g_bg},afade=t=in:d=0.5,afade=t=out:st={total-1.5}:d=1.5[bg]")
         fc.append("[vo][bg]amix=inputs=2:normalize=0,alimiter=limit=0.95[aout]")
     else:
-        fc.append(f"[{k}:a]atrim=duration={total},volume=3.6,afade=t=out:st={total-1.5}:d=1.5[aout]")
+        fc.append(f"[{k}:a]atrim=duration={total},volume={g_solo},afade=t=in:d=0.5,afade=t=out:st={total-1.5}:d=1.5[aout]")
     out = os.path.join(OUT, f"{name}.mp4")
     args += ["-filter_complex", ";".join(fc), "-map", f"[{last}]", "-map", "[aout]",
              "-t", str(total), "-c:v","libx264","-preset","medium","-crf","20","-pix_fmt","yuv420p",
