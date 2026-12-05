@@ -1,3 +1,4 @@
 lash-target/source/*
 !lash-target/source/.gitkeep
 lash-target/out/video/
+lash-target/out/tmp_ads/
