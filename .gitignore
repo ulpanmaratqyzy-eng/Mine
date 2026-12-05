@@ -1,0 +1,3 @@
+lash-target/source/*
+!lash-target/source/.gitkeep
+lash-target/out/video/
