@@ -1,0 +1,2 @@
+# Rendered client videos are delivered directly, not stored in git
+*.mp4
