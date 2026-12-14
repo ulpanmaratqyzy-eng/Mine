@@ -42,6 +42,12 @@ h1{font-weight:900;line-height:1.02;letter-spacing:-1px;text-transform:uppercase
 .friend .pct{flex:none;background:var(--yel);color:var(--ink);font-weight:900;font-size:40px;border-radius:16px;padding:6px 16px}
 .handle{font-weight:700;font-size:26px;opacity:.8}
 .circle{position:absolute;border-radius:50%}
+.chat{background:linear-gradient(160deg,#2A5BEA,#1638A8);border-radius:36px;padding:30px 28px;display:flex;flex-direction:column;gap:16px;box-shadow:0 30px 60px rgba(0,0,0,.35);border:3px solid rgba(255,255,255,.18);position:relative}
+.bub{max-width:88%;padding:16px 24px;border-radius:28px;font-weight:700;font-size:28px;line-height:1.2}
+.bub.l{background:#fff;color:var(--ink);align-self:flex-start;border-bottom-left-radius:8px}
+.bub.r{background:var(--yel);color:var(--ink);align-self:flex-end;border-bottom-right-radius:8px}
+.chat .who{font-size:18px;font-weight:700;opacity:.7;margin-bottom:-8px}
+.chat .who.r{align-self:flex-end}
 </style></head><body>
 <script>
 const CK='<span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="#0A1A44" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>';
@@ -49,6 +55,11 @@ const ARR='<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#
 const items=['C1 деңгейлі, IELTS 7.0+ мұғалімдер','Алғашқы айдан-ақ сөйлей бастайсыз','Аптасына 3 рет, 1 сағаттан','2 айда нәтиже — кепілдікпен'];
 const prices=`<div class="prices"><div class="pc"><div class="t">Топтық</div><div class="p">24 000 ₸</div></div><div class="pc alt"><div class="t">Жеке</div><div class="p">40 000 ₸</div></div></div>`;
 const friend=`<div class="friend"><span class="pct">−5%</span><span>Досыңды әкел — келесі төлемдерге жеңілдік</span></div>`;
+const chat=(fs=28,extra='')=>`<div class="chat" ${extra}>
+ <div class="bub l" style="font-size:${fs}px">Hi! Where are you from?</div>
+ <div class="bub r" style="font-size:${fs}px">I'm from Talgar!</div>
+ <div class="bub l" style="font-size:${fs}px">Wow, your English is great!</div>
+ <div class="bub r" style="font-size:${fs}px">Thanks! Just 2 months at KAD</div></div>`;
 const v=new URLSearchParams(location.search).get('v');
 const V={
 /* ---------- POST A 1080x1350 ---------- */
@@ -58,7 +69,7 @@ postA:`<div class="art bg" style="height:1350px;padding:56px 64px">
  <h1 style="font-size:86px;margin-top:26px">2 айда <span class="hl">ағылшынша</span><br>сөйлейсіз!</h1>
  <div style="display:flex;gap:30px;align-items:center;margin-top:34px">
   <ul class="list" style="flex:1;gap:16px">${items.map(i=>`<li style="font-size:29px">${CK}${i}</li>`).join('')}</ul>
-  <div class="photo" style="flex:none;width:370px;height:400px;border:8px solid #fff;transform:rotate(3deg)"><img src="img/ph_teacher.jpg" style="object-position:28% 50%"></div>
+  <div style="flex:none;width:400px;transform:rotate(2.5deg)">${chat(23,'style="padding:24px 20px;gap:12px"')}</div>
  </div>
  <div style="margin-top:36px">${prices}</div>
  <div style="margin-top:20px">${friend}</div>
@@ -66,7 +77,13 @@ postA:`<div class="art bg" style="height:1350px;padding:56px 64px">
 </div>`,
 /* ---------- POST B 1080x1350 (price/offer) ---------- */
 postB:`<div class="art" style="height:1350px;background:#F3F6FF;color:var(--ink)">
- <div class="photo" style="position:absolute;inset:0 0 auto 0;height:720px;border-radius:0 0 60px 60px"><img src="img/ph_desk.jpg" style="object-position:40% 40%"><div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,26,68,.75) 0%,rgba(10,26,68,0) 38%,rgba(10,26,68,0) 60%,rgba(10,26,68,.55) 100%)"></div></div>
+ <div class="bg" style="position:absolute;inset:0 0 auto 0;height:720px;border-radius:0 0 60px 60px;overflow:hidden">
+  <div class="circle" style="width:600px;height:600px;left:-220px;top:260px;background:rgba(91,140,255,.18)"></div>
+  <div style="position:absolute;left:64px;width:640px;top:200px;transform:rotate(-2deg)">${chat(30,'style="padding:30px 30px;gap:16px"')}</div>
+  <div style="position:absolute;right:60px;top:210px;display:flex;flex-direction:column;gap:18px;align-items:flex-end">
+   <span style="background:#fff;color:var(--ink);border-radius:20px;padding:14px 22px;font-weight:900;font-size:40px;transform:rotate(4deg)">IELTS 7.0+</span>
+   <span style="background:var(--yel);color:var(--ink);border-radius:20px;padding:14px 22px;font-weight:900;font-size:40px;transform:rotate(-3deg)">C1</span>
+  </div></div>
  <div style="position:absolute;left:64px;right:64px;top:56px;display:flex;justify-content:space-between;align-items:center;color:#fff"><img class="logo" src="img/logo.png" style="height:84px"><span class="chip">Талғар</span></div>
  <div class="badge" style="right:60px;top:500px;color:#fff"><div><span>Нәтиже</span><b>2 ай</b><span>кепілдік</span></div></div>
  <div style="position:absolute;left:64px;right:64px;top:760px">
@@ -87,7 +104,7 @@ story:`<div class="art bg" style="height:1920px;padding:150px 70px 0">
  <div style="display:flex;justify-content:space-between;align-items:center"><img class="logo" src="img/logo.png"><span class="chip"><span class="dot"></span>Талғар</span></div>
  <h1 style="font-size:104px;margin-top:50px">2 айда<br><span class="hl">ағылшынша</span><br>сөйлейсіз!</h1>
  <div style="font-weight:700;font-size:36px;margin-top:22px;opacity:.9">Нәтижеге кепілдік береміз</div>
- <div class="photo" style="margin-top:44px;height:470px;border:8px solid #fff"><img src="img/ph_teacher.jpg" style="object-position:40% 45%"></div>
+ <div style="margin-top:44px">${chat(34,'style="padding:34px 36px;gap:18px"')}</div>
  <ul class="list" style="margin-top:44px">${items.slice(0,3).map(i=>`<li>${CK}${i}</li>`).join('')}</ul>
  <div style="margin-top:40px">${prices}</div>
  <div style="margin-top:22px">${friend}</div>

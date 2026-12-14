@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:M;font-weight:500;src:url(node_modules/@fontsource/montserrat/files/montserrat-cyrillic-ext-500-normal.woff2);unicode-range:U+0460-052F}
+@font-face{font-family:M;font-weight:500;src:url(node_modules/@fontsource/montserrat/files/montserrat-cyrillic-500-normal.woff2);unicode-range:U+0400-045F}
+@font-face{font-family:M;font-weight:500;src:url(node_modules/@fontsource/montserrat/files/montserrat-latin-500-normal.woff2);unicode-range:U+0000-03FF,U+2000-20FF}
+@font-face{font-family:M;font-weight:700;src:url(node_modules/@fontsource/montserrat/files/montserrat-cyrillic-ext-700-normal.woff2);unicode-range:U+0460-052F}
+@font-face{font-family:M;font-weight:700;src:url(node_modules/@fontsource/montserrat/files/montserrat-cyrillic-700-normal.woff2);unicode-range:U+0400-045F}
+@font-face{font-family:M;font-weight:700;src:url(node_modules/@fontsource/montserrat/files/montserrat-latin-700-normal.woff2);unicode-range:U+0000-03FF,U+2000-20FF}
+@font-face{font-family:M;font-weight:900;src:url(node_modules/@fontsource/montserrat/files/montserrat-cyrillic-ext-900-normal.woff2);unicode-range:U+0460-052F}
+@font-face{font-family:M;font-weight:900;src:url(node_modules/@fontsource/montserrat/files/montserrat-cyrillic-900-normal.woff2);unicode-range:U+0400-045F}
+@font-face{font-family:M;font-weight:900;src:url(node_modules/@fontsource/montserrat/files/montserrat-latin-900-normal.woff2);unicode-range:U+0000-03FF,U+2000-20FF}
+:root{--navy:#0A1A44;--blue:#1C4ED8;--sky:#5B8CFF;--red:#E8292B;--yel:#FFD23F;--ink:#0A1A44}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{background:transparent}
+body{font-family:M,sans-serif;color:#fff}
+.art{position:relative;overflow:hidden;width:1080px}
+.bg{background:radial-gradient(900px 700px at 85% 10%,#2457E6 0%,transparent 60%),radial-gradient(800px 800px at 0% 100%,#173A9E 0%,transparent 60%),var(--navy)}
+.logo{height:92px;display:block}
+.chip{display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.25);border-radius:999px;padding:12px 24px;font-weight:700;font-size:26px}
+.dot{width:14px;height:14px;border-radius:50%;background:var(--red);box-shadow:0 0 0 5px rgba(232,41,43,.3)}
+h1{font-weight:900;line-height:1.02;letter-spacing:-1px;text-transform:uppercase}
+.hl{background:var(--yel);color:var(--ink);padding:0 14px;border-radius:12px;display:inline-block;transform:rotate(-1.5deg)}
+.red{background:var(--red);color:#fff;padding:0 14px;border-radius:12px;display:inline-block}
+.photo{border-radius:36px;overflow:hidden;position:relative;box-shadow:0 30px 60px rgba(0,0,0,.35)}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.list{list-style:none;display:flex;flex-direction:column;gap:18px}
+.list li{display:flex;align-items:center;gap:20px;font-weight:700;font-size:33px;line-height:1.15}
+.ck{flex:none;width:50px;height:50px;border-radius:14px;background:var(--yel);display:grid;place-items:center}
+.ck svg{width:30px;height:30px}
+.prices{display:flex;gap:22px}
+.pc{flex:1;background:#fff;color:var(--ink);border-radius:28px;padding:22px 28px;position:relative}
+.pc .t{font-weight:700;font-size:26px;color:#3A4A75;text-transform:uppercase;letter-spacing:1px}
+.pc .p{font-weight:900;font-size:58px;line-height:1.05;letter-spacing:-1px}
+.pc .p small{font-size:28px;font-weight:700;color:#3A4A75;letter-spacing:0}
+.pc.alt{background:var(--yel)}
+.cta{background:var(--red);border-radius:999px;padding:28px 40px;font-weight:900;font-size:36px;text-transform:uppercase;display:flex;justify-content:center;align-items:center;gap:18px;box-shadow:0 14px 0 #A81517}
+.badge{position:absolute;width:210px;height:210px;border-radius:50%;background:var(--red);display:grid;place-items:center;text-align:center;font-weight:900;transform:rotate(-12deg);box-shadow:0 18px 40px rgba(0,0,0,.35);border:6px dashed rgba(255,255,255,.5);outline:8px solid var(--red)}
+.badge b{display:block;font-size:76px;line-height:.9}
+.badge span{font-size:24px;text-transform:uppercase;line-height:1.1}
+.friend{display:flex;align-items:center;gap:20px;background:rgba(255,255,255,.1);border:2px dashed rgba(255,255,255,.4);border-radius:24px;padding:18px 26px;font-weight:700;font-size:29px}
+.friend .pct{flex:none;background:var(--yel);color:var(--ink);font-weight:900;font-size:40px;border-radius:16px;padding:6px 16px}
+.handle{font-weight:700;font-size:26px;opacity:.8}
+.circle{position:absolute;border-radius:50%}
+.chat{background:linear-gradient(160deg,#2A5BEA,#1638A8);border-radius:36px;padding:30px 28px;display:flex;flex-direction:column;gap:16px;box-shadow:0 30px 60px rgba(0,0,0,.35);border:3px solid rgba(255,255,255,.18);position:relative}
+.bub{max-width:88%;padding:16px 24px;border-radius:28px;font-weight:700;font-size:28px;line-height:1.2}
+.bub.l{background:#fff;color:var(--ink);align-self:flex-start;border-bottom-left-radius:8px}
+.bub.r{background:var(--yel);color:var(--ink);align-self:flex-end;border-bottom-right-radius:8px}
+.chat .who{font-size:18px;font-weight:700;opacity:.7;margin-bottom:-8px}
+.chat .who.r{align-self:flex-end}
+</style></head><body>
+<style>
+.sc{position:absolute;inset:0;padding:330px 70px 0}
+.wk{display:flex;gap:12px}.wk span{flex:1;height:120px;border-radius:22px;display:grid;place-items:center;font-weight:900;font-size:32px;background:rgba(255,255,255,.1);border:2px solid rgba(255,255,255,.2)}
+.wk span.on{background:var(--yel);color:var(--ink);border-color:var(--yel)}
+.stat{flex:1;background:#fff;color:var(--ink);border-radius:32px;padding:34px 30px;text-align:center}
+.stat b{display:block;font-weight:900;font-size:110px;line-height:1;letter-spacing:-3px}
+.stat span{font-weight:700;font-size:30px;color:#3A4A75}
+</style>
+<div id="root" class="art bg" style="height:1920px">
+ <div class="circle" style="width:700px;height:700px;right:-300px;top:900px;background:rgba(91,140,255,.16)"></div>
+ <div style="position:absolute;left:70px;right:70px;top:150px;display:flex;justify-content:space-between;align-items:center;z-index:5"><img class="logo" src="img/logo.png" style="height:84px"><span class="chip"><span class="dot"></span>Талғар</span></div>
+ <div id="scenes"></div>
+</div>
+<script>
+const CK='<span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="#0A1A44" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>';
+const ARR='<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+const items=['C1 деңгейлі, IELTS 7.0+ мұғалімдер','Алғашқы айдан-ақ сөйлей бастайсыз','Аптасына 3 рет, 1 сағаттан','2 айда нәтиже — кепілдікпен'];
+const prices=`<div class="prices"><div class="pc"><div class="t">Топтық</div><div class="p">24 000 ₸</div></div><div class="pc alt"><div class="t">Жеке</div><div class="p">40 000 ₸</div></div></div>`;
+const friend=`<div class="friend"><span class="pct">−5%</span><span>Досыңды әкел — келесі төлемдерге жеңілдік</span></div>`;
+const chat=(fs=28,extra='')=>`<div class="chat" ${extra}>
+ <div class="bub l" style="font-size:${fs}px">Hi! Where are you from?</div>
+ <div class="bub r" style="font-size:${fs}px">I'm from Talgar!</div>
+ <div class="bub l" style="font-size:${fs}px">Wow, your English is great!</div>
+ <div class="bub r" style="font-size:${fs}px">Thanks! Just 2 months at KAD</div></div>`;
+
+const SC=[
+[0,4.2,`<h1 class="a" style="font-size:96px">Ағылшынша<br><span class="hl">сөйлегің</span><br>келе ме?</h1>
+ <div class="chat" style="margin-top:60px;padding:36px;gap:20px">
+  <div class="bub l a" style="font-size:36px">Hi! Where are you from?</div>
+  <div class="bub r a" style="font-size:36px">I'm from Talgar!</div>
+  <div class="bub l a" style="font-size:36px">Your English is great!</div>
+  <div class="bub r a" style="font-size:36px">Thanks! Just 2 months at KAD</div></div>`],
+[4.2,4,`<h1 class="a" style="font-size:96px">Мықты<br><span class="hl">мұғалімдер</span></h1>
+ <div style="display:flex;gap:24px;margin-top:70px"><div class="stat a"><b>C1</b><span>ағылшын тілі<br>деңгейі</span></div><div class="stat a" style="background:var(--yel)"><b>7.0+</b><span>IELTS<br>балы</span></div></div>
+ <div class="a" style="margin-top:40px;font-weight:700;font-size:40px;line-height:1.3">Сабақты тәжірибелі, нәтижесі<br>дәлелденген ұстаздар береді</div>`],
+[8.2,4,`<h1 class="a" style="font-size:88px">Алғашқы айдан-ақ<br><span class="hl">сөйлейсің</span></h1>
+ <div class="a" style="margin-top:64px;font-weight:700;font-size:38px;margin-bottom:22px">Аптасына 3 рет · 1 сағаттан</div>
+ <div class="wk">${['Дс','Сс','Ср','Бс','Жм','Сб','Жс'].map((d,i)=>`<span class="a ${[0,2,4].includes(i)?'on':''}">${d}</span>`).join('')}</div>
+ <div class="a" style="margin-top:56px;font-weight:900;font-size:58px;line-height:1.15;text-transform:uppercase">2 айда нәтиже —<br><span class="red">кепілдікпен!</span></div>`],
+[12.2,3.8,`<h1 class="a" style="font-size:96px">Тиімді<br><span class="hl">бағалар</span></h1>
+ <div class="a" style="margin-top:70px"><div class="pc" style="padding:34px 40px"><div class="t" style="font-size:32px">Топтық</div><div class="p" style="font-size:96px">24 000 ₸</div></div></div>
+ <div class="a" style="margin-top:24px"><div class="pc alt" style="padding:34px 40px"><div class="t" style="font-size:32px">Жеке</div><div class="p" style="font-size:96px">40 000 ₸</div></div></div>
+ <div class="a" style="margin-top:28px">${friend}</div>`],
+[16,3.8,`<h1 class="a" style="font-size:96px">Тегін<br><span class="hl">сынақ</span><br>сабағына кел!</h1>
+ <div class="a" style="margin-top:60px;font-weight:700;font-size:40px;line-height:1.35">Деңгейіңді анықтап,<br>жеке кеңес аласың</div>
+ <div class="a cta pulse" style="margin-top:70px;font-size:44px;padding:36px">Қазір жазылу ${ARR}</div>
+ <div class="a handle" style="text-align:center;margin-top:30px;font-size:32px">@kad.education</div>`]];
+const box=document.getElementById('scenes');
+SC.forEach(([st,len,h],k)=>{const d=document.createElement('div');d.className='sc';d.innerHTML=h;box.appendChild(d);
+ const last=k==SC.length-1;
+ d.animate([{opacity:0},{opacity:1,offset:.06},{opacity:1,offset:last?1:.94},{opacity:last?1:0}],{duration:len*1000,delay:st*1000,fill:'both'});
+ d.querySelectorAll('.a').forEach((e,i)=>{e.animate([{opacity:0,transform:'translateY(60px) scale(.92)'},{opacity:1,transform:'none'}],{duration:450,delay:(st+0.1+i*0.28)*1000,fill:'both',easing:'cubic-bezier(.2,1.4,.4,1)'})});
+ d.querySelectorAll('.pulse').forEach(e=>e.animate([{transform:'scale(1)'},{transform:'scale(1.05)'},{transform:'scale(1)'}],{duration:900,delay:(st+1.5)*1000,iterations:3}));
+});
+document.getAnimations().forEach(a=>a.pause());
+window.seek=t=>document.getAnimations().forEach(a=>a.currentTime=t*1000);
+</script></body></html>
