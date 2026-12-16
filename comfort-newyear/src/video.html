@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="utf-8">
+<link rel="stylesheet" href="brand.css">
+<script src="brand.js"></script>
+<style>
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: #0a1a36; }
+#cv { position: absolute; inset: 0; }
+.el { position: absolute; left: 0; right: 0; display: flex; flex-direction: column; align-items: center; text-align: center; opacity: 0; will-change: transform, opacity; }
+.h-gold { font-family: 'Playfair Display', serif; font-weight: 800; line-height: 1.02; filter: drop-shadow(0 4px 6px rgba(0,0,0,.6)); }
+.h-white { font-family: 'Montserrat'; font-weight: 800; color: #fff; text-shadow: 0 4px 14px rgba(0,0,0,.6); line-height: 1.1; }
+.script { font-family: 'Marck Script', cursive; color: #f4dc9a; text-shadow: 0 3px 10px rgba(0,0,0,.6); }
+.pill { display: inline-block; padding: 16px 40px; border-radius: 60px; font-weight: 800; letter-spacing: .12em; font-size: 34px; color: #fff;
+  background: linear-gradient(180deg, #e3283f, #a50f22); box-shadow: 0 8px 24px rgba(200,23,45,.45), inset 0 2px 0 rgba(255,255,255,.3); border: 2px solid #f0c96a; }
+.badges { display: flex; gap: 22px; justify-content: center; }
+.badge { padding: 20px 26px; border-radius: 26px; border: 2px solid rgba(231,196,111,.9); background: rgba(10,26,54,.6); backdrop-filter: blur(4px); min-width: 280px; }
+.badge b { display: block; font-size: 52px; font-weight: 800; line-height: 1.05; }
+.badge span { font-size: 22px; letter-spacing: .12em; text-transform: uppercase; color: #f0d898; font-weight: 700; }
+.price { font-family: 'Playfair Display'; font-weight: 800; font-size: 170px; line-height: 1; filter: drop-shadow(0 6px 10px rgba(0,0,0,.6)); }
+.stamp { font-family: 'Montserrat'; font-weight: 900; font-size: 120px; color: #fff; padding: 10px 50px; border: 8px solid #fff; border-radius: 24px;
+  background: linear-gradient(180deg, #e3283f, #a50f22); box-shadow: 0 20px 50px rgba(0,0,0,.5); letter-spacing: .02em; }
+.label { display: inline-block; font-family: 'Montserrat'; font-weight: 800; font-size: 56px; color: #0a1a36; padding: 14px 44px; border-radius: 18px;
+  background: var(--gold); box-shadow: 0 12px 30px rgba(0,0,0,.45); }
+.cta { display: inline-flex; align-items: center; gap: 18px; padding: 30px 56px; border-radius: 80px; font-weight: 800; font-size: 42px; color: #0a1a36;
+  background: var(--gold); box-shadow: 0 14px 40px rgba(231,196,111,.45); }
+.hang { position: absolute; top: -10px; display: flex; flex-direction: column; align-items: center; transform-origin: 50% 0; }
+.hang .str { width: 3px; background: linear-gradient(#e7c46f, #a2721f); }
+#cert { position: absolute; left: 60px; top: 640px; width: 960px; opacity: 0; box-shadow: 0 40px 80px rgba(0,0,0,.6); border-radius: 8px; }
+</style></head>
+<body>
+<canvas id="cv" width="1080" height="1920"></canvas>
+<div id="hangs"></div>
+<img id="cert" src="cert_1x.png">
+<div id="els"></div>
+<canvas id="snow" width="1080" height="1920" style="position:absolute;inset:0"></canvas>
+<script>
+const FF = window.FF_DIR; // footage frames dir (25 fps)
+const FPS = 25, DUR = 32;
+// --- Strip of footage that is free of the original overlays ---
+const SX = 0, SY = 495, SW = 720, SH = 196;
+const WIN = { x: 0, y: 820, w: 1080, h: Math.round(1080 * SH / SW) }; // hero window
+// Scenes: [start, end, srcStart, label]
+const cuts = [
+  [0, 5.6, 0], [5.6, 10.0, 5.6], [10.0, 15.6, 11.4], [15.6, 18.5, 17.6],
+  [18.5, 19.68, 21.0, 'Жайлы бөлмелер'], [19.68, 20.86, 13.6, 'Дәмді тамақ'], [20.86, 22.04, 26.0, 'Бассейн'],
+  [22.04, 23.22, 22.3, 'Тұз бөлмесі'], [23.22, 24.4, 23.6, 'Спортзал'], [24.4, 32, 26.0]
+];
+function srcTime(t) {
+  for (const c of cuts) if (t >= c[0] && t < c[1]) {
+    let s = c[2] + (t - c[0]);
+    if (s > 27.4) { const k = (s - 27.4) % 3; s = k < 1.5 ? 27.4 - k : 25.9 + (k - 1.5); } // ping-pong pool
+    return { s, cut: c };
+  }
+  return { s: 27, cut: cuts[cuts.length - 1] };
+}
+const ease = x => x < 0 ? 0 : x > 1 ? 1 : 1 - Math.pow(1 - x, 3);
+const back = x => { x = Math.max(0, Math.min(1, x)); const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+
+// --- Text elements: html, top(px), in, out, anim ---
+const E = [
+  // S1
+  [LOGO(150), 110, 0.2, 5.4, 'down'],
+  [`<div class="script" style="font-size:78px">Жаңа жылда</div>`, 420, 0.4, 5.4, 'up'],
+  [`<div class="h-gold gold-text" style="font-size:118px">Ата-анаңызға</div>`, 510, 0.7, 5.4, 'up'],
+  [`<div class="h-white" style="font-size:72px">ең қымбат сыйлық</div>`, 650, 1.1, 5.4, 'up'],
+  [`<div class="h-white" style="font-size:52px;font-weight:600">денсаулық пен демалыс</div>`, 1250, 3.0, 5.4, 'up'],
+  [`<div class="pill">ЖАҢА ЖЫЛДЫҚ АКЦИЯ</div>`, 1420, 1.6, 5.4, 'pop'],
+  // S2
+  [LOGO(270), 200, 5.8, 9.8, 'pop'],
+  [`<div class="h-white" style="font-size:66px">Сарыағаш</div>`, 1250, 6.4, 9.8, 'up'],
+  [`<div style="font-size:64px;color:#f3cf6b;letter-spacing:.15em;text-shadow:0 3px 10px rgba(0,0,0,.6)">★★★★★</div>`, 1340, 6.8, 9.8, 'pop'],
+  [`<div class="script" style="font-size:70px">бес жұлдызды курорт</div>`, 1430, 7.2, 9.8, 'up'],
+  // S3
+  [`<div class="script" style="font-size:72px">Жаңа жылдық ұсыныс</div>`, 230, 10.1, 15.4, 'down'],
+  [`<div class="badges"><div class="badge"><b class="gold-text">2 адам</b><span>қонақ</span></div><div class="badge"><b class="gold-text">5 күн</b><span>демалыс</span></div></div>`, 360, 10.4, 15.4, 'up'],
+  [`<div class="badge" style="min-width:600px"><b class="gold-text">Все включено</b><span>бәрі қамтылған</span></div>`, 560, 11.0, 15.4, 'up'],
+  [`<div class="h-white" style="font-size:44px;font-weight:600;letter-spacing:.2em">НЕБӘРІ</div>`, 1230, 12.4, 15.4, 'up'],
+  [`<div class="price gold-text">250 000 ₸</div>`, 1300, 12.8, 15.4, 'pop'],
+  // S4
+  [`<div class="stamp">ПОРТАЛСЫЗ!</div>`, 420, 15.75, 18.4, 'stamp'],
+  [`<div class="h-white" style="font-size:70px">Кезек күтпей</div>`, 1250, 16.6, 18.4, 'up'],
+  [`<div class="script" style="font-size:64px">тікелей бізден</div>`, 1350, 17.0, 18.4, 'up'],
+  // S5
+  [`<div class="script" style="font-size:72px">Сізді не күтеді?</div>`, 300, 18.6, 24.3, 'down'],
+  [`<div class="h-white" style="font-size:56px">Comfort Sanatorium</div>`, 400, 18.9, 24.3, 'up'],
+  ...cuts.filter(c => c[3]).map(c => [`<div class="label">${c[3]}</div>`, 1250, c[0] + 0.02, c[1] - 0.02, 'popfast']),
+  // S6
+  [`<div class="script" style="font-size:76px">Ата-анаңызға</div>`, 260, 24.6, 32, 'down'],
+  [`<div class="h-gold gold-text" style="font-size:96px">ең жақсы сыйлық</div>`, 350, 24.9, 32, 'down'],
+  [`<div class="h-white" style="font-size:50px">2 адам · 5 күн · <span class="gold-text">250 000 ₸</span></div>`, 1400, 26.6, 32, 'up'],
+  [`<div class="cta">Сертификатқа тапсырыс беру</div>`, 1520, 27.4, 32, 'cta'],
+  [`<div class="h-white" style="font-size:40px;font-weight:600;opacity:.9">Директке жазыңыз ✉</div>`, 1680, 28.2, 32, 'up'],
+];
+const host = document.getElementById('els');
+const nodes = E.map(([html, top]) => { const d = document.createElement('div'); d.className = 'el'; d.style.top = top + 'px'; d.innerHTML = html; host.appendChild(d); return d; });
+
+// hanging baubles
+const hangs = [{ x: 90, len: 120, c: 'red', r: 44, ph: 0 }, { x: 190, len: 40, c: 'gold', r: 32, ph: 1.3 },
+               { x: 990, len: 150, c: 'gold', r: 46, ph: 2 }, { x: 890, len: 60, c: 'blue', r: 30, ph: .6 }, { x: 1050, len: 30, c: 'red', r: 26, ph: 2.6 }];
+const hh = document.getElementById('hangs');
+const hn = hangs.map(h => { const d = document.createElement('div'); d.className = 'hang'; d.style.left = (h.x - h.r) + 'px';
+  d.innerHTML = `<div class="str" style="height:${h.len}px"></div>${BAUBLE(h.c, h.r)}`; hh.appendChild(d); return d; });
+
+// snow
+const rnd = (s => () => (s = (s * 16807) % 2147483647) / 2147483647)(42);
+const flakes = Array.from({ length: 140 }, () => ({ x: rnd() * 1080, y: rnd() * 1920, r: 1.5 + rnd() * 5, v: 60 + rnd() * 140, a: rnd() * 6.28, w: .5 + rnd() * 1.5 }));
+
+const cv = document.getElementById('cv'), ctx = cv.getContext('2d');
+const small = document.createElement('canvas'); small.width = 36; small.height = 64; const sctx = small.getContext('2d');
+const sn = document.getElementById('snow').getContext('2d');
+const img = new Image();
+const cert = document.getElementById('cert');
+
+window.renderAt = async (t) => {
+  const { s, cut } = srcTime(t);
+  const idx = Math.min(688, Math.max(1, Math.round(s * FPS) + 1));
+  img.src = `${FF}/${String(idx).padStart(4, '0')}.jpg`; await img.decode();
+  const final = cut === cuts[cuts.length - 1];
+  // background: blurred footage
+  sctx.drawImage(img, SX + 120, SY, SW - 240, SH, 0, 0, 36, 64);
+  ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
+  ctx.drawImage(small, 0, 0, 1080, 1920);
+  const g = ctx.createLinearGradient(0, 0, 0, 1920);
+  g.addColorStop(0, 'rgba(8,20,45,.82)'); g.addColorStop(.42, 'rgba(10,26,54,.55)'); g.addColorStop(.58, 'rgba(10,26,54,.55)'); g.addColorStop(1, 'rgba(8,16,36,.9)');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, 1080, 1920);
+  const rg = ctx.createRadialGradient(540, 960, 200, 540, 960, 1100); rg.addColorStop(0, 'rgba(0,0,0,0)'); rg.addColorStop(1, 'rgba(0,0,0,.45)');
+  ctx.fillStyle = rg; ctx.fillRect(0, 0, 1080, 1920);
+  // hero window with Ken Burns
+  if (!final) {
+    const k = (t - cut[0]) / (cut[1] - cut[0]);
+    const z = 1 + 0.08 * k;
+    const cw = SW / z, ch = SH / z;
+    ctx.save();
+    ctx.drawImage(img, SX + (SW - cw) / 2, SY + (SH - ch) / 2, cw, ch, WIN.x, WIN.y, WIN.w, WIN.h);
+    ctx.restore();
+    const gl = ctx.createLinearGradient(0, 0, 1080, 0);
+    ['#9c6b1f', '#e7c46f', '#fff3c4', '#d6a648', '#a2721f'].forEach((c, i) => gl.addColorStop(i / 4, c));
+    ctx.fillStyle = gl; ctx.fillRect(0, WIN.y - 6, 1080, 6); ctx.fillRect(0, WIN.y + WIN.h, 1080, 6);
+  }
+  // cut flash
+  for (const c of cuts) { const d = Math.abs(t - c[0]); if (c[0] > 0 && d < 0.12) { ctx.fillStyle = `rgba(255,255,255,${(1 - d / 0.12) * .35})`; ctx.fillRect(0, 0, 1080, 1920); } }
+
+  // text elements
+  E.forEach(([, , tin, tout, anim], i) => {
+    const n = nodes[i];
+    const pin = (t - tin) / (anim === 'popfast' ? 0.25 : 0.55), pout = (tout - t) / 0.3;
+    if (t < tin || t > tout) { n.style.opacity = 0; return; }
+    const o = Math.min(ease(pin), Math.max(0, Math.min(1, pout)));
+    let tr = '';
+    if (anim === 'up') tr = `translateY(${(1 - ease(pin)) * 60}px)`;
+    if (anim === 'down') tr = `translateY(${-(1 - ease(pin)) * 60}px)`;
+    if (anim === 'pop' || anim === 'popfast') tr = `scale(${0.6 + 0.4 * back(pin)})`;
+    if (anim === 'stamp') tr = `scale(${1 + 1.6 * (1 - ease(pin * 1.6))}) rotate(-6deg)`;
+    if (anim === 'cta') tr = `scale(${(0.6 + 0.4 * back(pin)) * (1 + 0.04 * Math.sin((t - tin) * 6))})`;
+    n.style.opacity = o; n.style.transform = tr;
+  });
+  // certificate in final scene
+  if (final) {
+    const p = (t - 25.0) / 1.1;
+    const e = back(p);
+    cert.style.opacity = Math.max(0, Math.min(1, p * 2));
+    cert.style.transform = `translateY(${(1 - ease(p)) * 500}px) rotate(${(1 - e) * 14 - 3 + Math.sin(t * 1.2) * 0.8}deg) scale(${0.7 + 0.3 * e})`;
+  } else cert.style.opacity = 0;
+  // baubles swing
+  hn.forEach((n, i) => n.style.transform = `rotate(${Math.sin(t * 1.6 + hangs[i].ph) * 4}deg)`);
+  // snow
+  sn.clearRect(0, 0, 1080, 1920);
+  for (const f of flakes) {
+    const y = (f.y + f.v * t) % 1960 - 20, x = f.x + Math.sin(t * f.w + f.a) * 30;
+    sn.beginPath(); sn.fillStyle = `rgba(255,255,255,${0.35 + f.r / 12})`; sn.arc(x, y, f.r, 0, 6.283); sn.fill();
+  }
+  // fade in/out
+  const fo = Math.max(0, 1 - t / 0.4, (t - (DUR - 0.8)) / 0.8);
+  if (fo > 0) { sn.fillStyle = `rgba(0,0,0,${Math.min(1, fo)})`; sn.fillRect(0, 0, 1080, 1920); }
+};
+</script>
+</body></html>

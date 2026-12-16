@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="utf-8">
+<link rel="stylesheet" href="brand.css">
+<script src="brand.js"></script>
+<style>
+body { overflow: hidden; }
+.page { position: relative; width: 1080px; overflow: hidden; color: #fff;
+  background:
+    radial-gradient(ellipse at 50% 45%, rgba(70,130,210,.35), transparent 60%),
+    radial-gradient(ellipse at 100% 100%, rgba(200,23,45,.28), transparent 45%),
+    linear-gradient(170deg, #13305e 0%, #0a1a36 55%, #07122a 100%); }
+.page::before { content: ""; position: absolute; inset: 0; opacity: .06; background-image: radial-gradient(#fff 1.4px, transparent 1.8px); background-size: 30px 30px; }
+.abs { position: absolute; left: 0; right: 0; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.script { font-family: 'Marck Script', cursive; color: #f4dc9a; text-shadow: 0 3px 10px rgba(0,0,0,.5); }
+.h-gold { font-family: 'Playfair Display', serif; font-weight: 800; line-height: 1.02; filter: drop-shadow(0 4px 6px rgba(0,0,0,.6)); }
+.h-white { font-family: 'Montserrat'; font-weight: 800; color: #fff; text-shadow: 0 3px 10px rgba(0,0,0,.5); }
+.cert { position: absolute; border-radius: 8px; box-shadow: 0 40px 70px rgba(0,0,0,.6), 0 0 0 1px rgba(255,255,255,.08); }
+.sticker { position: absolute; font-weight: 900; color: #fff; border: 6px solid #fff; border-radius: 18px; padding: 8px 26px;
+  background: linear-gradient(180deg, #e3283f, #a50f22); box-shadow: 0 14px 30px rgba(0,0,0,.5); transform: rotate(8deg); letter-spacing: .02em; }
+.badges { display: flex; gap: 16px; justify-content: center; }
+.badge { padding: 14px 20px; border-radius: 22px; border: 2px solid rgba(231,196,111,.9); background: rgba(255,255,255,.06); min-width: 220px; }
+.badge b { display: block; font-size: 40px; font-weight: 800; line-height: 1.05; }
+.badge span { font-size: 17px; letter-spacing: .12em; text-transform: uppercase; color: #f0d898; font-weight: 700; }
+.price { font-family: 'Playfair Display'; font-weight: 800; line-height: 1; filter: drop-shadow(0 6px 10px rgba(0,0,0,.5)); }
+.hang { position: absolute; top: -10px; display: flex; flex-direction: column; align-items: center; }
+.hang .str { width: 3px; background: linear-gradient(#e7c46f, #a2721f); }
+.photos { position: absolute; left: 50px; right: 50px; display: grid; gap: 14px; }
+.photos div { border-radius: 18px; background-size: cover; background-position: center; border: 3px solid rgba(231,196,111,.85); box-shadow: 0 14px 30px rgba(0,0,0,.45); position: relative; overflow: hidden; }
+.photos div span { position: absolute; left: 12px; bottom: 10px; font-weight: 800; font-size: 22px; padding: 6px 16px; border-radius: 12px; background: rgba(10,26,54,.75); color: #f4dc9a; }
+.cta { display: inline-block; padding: 26px 52px; border-radius: 80px; font-weight: 800; font-size: 38px; color: #0a1a36; background: var(--gold); box-shadow: 0 14px 40px rgba(231,196,111,.4); }
+.flake { position: absolute; }
+</style></head>
+<body>
+<div class="page" id="page"></div>
+<script>
+const mode = new URLSearchParams(location.search).get('m') || 'post';
+const page = document.getElementById('page');
+const H = mode === 'post' ? 1350 : 1920;
+page.style.height = H + 'px'; document.body.style.width = '1080px'; document.body.style.height = H + 'px';
+let h = '';
+const hang = (x, len, c, r) => `<div class="hang" style="left:${x - r}px"><div class="str" style="height:${len}px"></div>${BAUBLE(c, r)}</div>`;
+h += hang(80, 110, 'red', 42) + hang(175, 30, 'gold', 30) + hang(1000, 140, 'gold', 44) + hang(900, 50, 'blue', 28);
+const fl = [[70, 520, 40, .25], [960, 560, 50, .2], [120, 1000, 30, .25], [990, 1120, 34, .25], [480, 40, 24, .3], [640, 120, 18, .35]];
+for (const [x, y, s, o] of fl) if (y < H) h += `<div class="flake" style="left:${x}px;top:${y}px">${FLAKE(s, o)}</div>`;
+if (mode === 'post') {
+  h += `<div class="abs" style="top:60px">${LOGO(108)}</div>
+  <div class="abs" style="top:205px"><div class="script" style="font-size:58px">Жаңа жылда</div></div>
+  <div class="abs" style="top:268px"><div class="h-gold gold-text" style="font-size:84px">Ата-анаңызға</div></div>
+  <div class="abs" style="top:368px"><div class="h-white" style="font-size:50px">ең жақсы сыйлық</div></div>
+  <img class="cert" src="cert_1x.png" style="left:150px;top:470px;width:780px;transform:rotate(-4deg)">
+  <div class="sticker" style="left:700px;top:445px;font-size:38px">ПОРТАЛСЫЗ!</div>
+  <div class="abs" style="top:1050px"><div class="badges">
+    <div class="badge"><b class="gold-text">2 адам</b><span>қонақ</span></div>
+    <div class="badge"><b class="gold-text">5 күн</b><span>демалыс</span></div>
+    <div class="badge"><b class="gold-text">Все включено</b><span>бәрі қамтылған</span></div></div></div>
+  <div class="abs" style="top:1170px"><div style="display:flex;align-items:baseline;gap:22px"><span class="h-white" style="font-size:30px;letter-spacing:.2em;font-weight:600">НЕБӘРІ</span><span class="price gold-text" style="font-size:118px">250 000 ₸</span></div></div>
+  <div class="abs" style="top:1300px"><div style="font-size:22px;color:#c9d4e8;letter-spacing:.08em">Сарыағаш · <span style="color:#f3cf6b">★★★★★</span> курорт</div></div>`;
+} else {
+  h += `<div class="abs" style="top:90px">${LOGO(130)}</div>
+  <div class="abs" style="top:265px"><div class="script" style="font-size:72px">Жаңа жылда</div></div>
+  <div class="abs" style="top:345px"><div class="h-gold gold-text" style="font-size:104px">Ата-анаңызға</div></div>
+  <div class="abs" style="top:468px"><div class="h-white" style="font-size:60px">ең жақсы сыйлық</div></div>
+  <img class="cert" src="cert_1x.png" style="left:110px;top:600px;width:860px;transform:rotate(-4deg)">
+  <div class="sticker" style="left:690px;top:570px;font-size:42px">ПОРТАЛСЫЗ!</div>
+  <div class="photos" style="top:1250px;grid-template-columns:1fr 1fr;grid-auto-rows:150px">
+    <div style="background-image:url(img/drone.jpg)"><span>5★ курорт</span></div>
+    <div style="background-image:url(img/pool.jpg)"><span>Бассейн</span></div>
+    <div style="background-image:url(img/salt.jpg)"><span>Тұз бөлмесі</span></div>
+    <div style="background-image:url(img/dining.jpg)"><span>Дәмді тамақ</span></div>
+  </div>
+  <div class="abs" style="top:1590px"><div style="font-size:38px;font-weight:700;color:#fff">2 адам · 5 күн · Все включено</div></div>
+  <div class="abs" style="top:1640px"><span class="price gold-text" style="font-size:124px">250 000 ₸</span></div>
+  <div class="abs" style="top:1790px"><div class="cta">Директке жазыңыз ✉</div></div>`;
+}
+page.innerHTML = h;
+</script>
+</body></html>

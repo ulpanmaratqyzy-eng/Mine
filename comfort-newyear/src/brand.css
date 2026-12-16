@@ -1,0 +1,24 @@
+@import url("fonts.css");
+:root {
+  --navy: #0a1a36;
+  --navy2: #13305e;
+  --gold: linear-gradient(100deg, #9c6b1f 0%, #e7c46f 22%, #fff3c4 38%, #d6a648 55%, #a2721f 75%, #f2d68a 100%);
+  --gold-solid: #e2bd67;
+  --red: #c8172d;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Montserrat', sans-serif; }
+.gold-text {
+  background: var(--gold); -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.logo { display: flex; flex-direction: column; align-items: center; line-height: 1; }
+.logo-word {
+  font-family: 'Playfair Display', serif; font-weight: 800; font-size: calc(var(--s) * .34); letter-spacing: .06em;
+  background: var(--gold); -webkit-background-clip: text; background-clip: text; color: transparent;
+  margin-top: calc(var(--s) * -.06); filter: drop-shadow(0 2px 2px rgba(0,0,0,.45));
+}
+.logo-sub {
+  font-family: 'Montserrat'; font-weight: 600; font-size: calc(var(--s) * .1); letter-spacing: .42em; color: #f0d898;
+  margin-top: calc(var(--s) * .04); padding-left: .42em;
+}
+.bauble { filter: drop-shadow(0 8px 10px rgba(0,0,0,.45)); }
