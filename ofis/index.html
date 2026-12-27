@@ -1,0 +1,259 @@
+<!DOCTYPE html><html lang="kk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Таргетолог офисі</title>
+<meta name="claude:search" content="Таргетологтың агенттер офисі: үш бөлмелі изометриялық пиксель офисте 12 AI агент отыр. Агентті басып, не істейтінін, шектеуін көресіз және дайын команданы көшіріп аласыз. AI agents office for a targeted ads specialist.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Handjet:wght@600&family=Rubik:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:dark;--g:#12402f;--d:#0c2e22;--w:#fff6dc;--o:#ff6a3d}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--g);color:var(--w);font:16px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip}
+header,main,section{max-width:1240px;margin:auto;padding:0 max(16px,3vw)}
+header{padding-top:22px;display:flex;flex-wrap:wrap;gap:8px 28px;align-items:end;justify-content:space-between}
+h1{font:600 clamp(36px,6vw,52px)/1 Handjet,monospace;margin:0}
+header p{margin:0;max-width:46ch}
+.scroll{overflow-x:auto}
+#map{display:block;width:100%;min-width:820px;height:auto}
+.ag{cursor:pointer;outline:0}.ag text{font:500 14px Rubik,sans-serif;fill:#2a2018;text-anchor:middle}
+.ag .tag{fill:#fffdf4}.ag:hover .tag{fill:#ffe0a8}.ag.on .tag{fill:var(--o)}.ag:focus-visible .tag{stroke:#000;stroke-width:2}
+.sign{font:600 24px Handjet,monospace;fill:#fff6dc}
+#card{background:var(--w);color:#2a2018;padding:clamp(18px,3vw,32px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px 40px}
+h2{font:600 34px/1 Handjet,monospace;margin:0 0 8px}h3{font-size:16px;margin:0 0 4px}
+#card p{margin:0 0 12px}ol{margin:0;padding-left:1.3em}
+.cmd{background:var(--d);color:var(--w);padding:14px}
+button{font:500 16px Rubik,sans-serif;min-height:44px;border:0;padding:8px 16px;cursor:pointer;background:var(--o);color:#2a1006}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+section{padding-block:32px 48px}.rooms{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:24px}
+.rooms button{display:block;width:100%;text-align:left;background:var(--d);color:var(--w);margin-top:6px}.rooms button[aria-pressed=true]{background:var(--o);color:#2a1006}
+.rooms h2{font-size:28px}
+</style></head><body>
+<header><h1>Таргетолог офисі</h1><p>Агентті басыңыз, команданы көшіріңіз де, Claude чатына қойыңыз.</p></header>
+<main><div class="scroll"><svg id="map" viewBox="-215 -85 1065 640" role="group" aria-label="Агенттер офисі"></svg></div>
+<div id="card" aria-live="polite"></div></main>
+<section class="rooms" id="list"></section>
+<script>{
+const AG=[
+ {
+  "id": "klient-izdeushi",
+  "room": 0,
+  "name": "Клиент іздеуші",
+  "ok": 1,
+  "does": "Таргет керек болуы мүмкін бизнестерді ашық көздерден тауып, кестеге жинайды.",
+  "steps": [
+   "Ниша мен қаланы анықта.",
+   "Веб-іздеумен компанияларды тап. Браузер (Claude in Chrome) қосулы болса, 2ГИС пен Instagram-ды да қара.",
+   "Кесте жаса: компания, қала, жарияланған байланыс нөмірі, Instagram, дерек көзі, неге таргет керек.",
+   "Тек бизнестің өзі жариялаған байланысты ал, жеке адамдардың нөмірін жинама.",
+   "Ең үміттісінен бастап рет-ретімен қой."
+  ],
+  "limit": "Браузер қосылмаса, 2ГИС ашылмайды: тек веб-іздеу нәтижесі болады, нөмірлер толық болмауы мүмкін.",
+  "cmd": "Астанадан тапсырыспен жиһаз жасайтын 15 компания тап, байланысымен кесте қыл"
+ },
+ {
+  "id": "hat-jazushy",
+  "room": 0,
+  "name": "Хат жазушы",
+  "ok": 1,
+  "does": "Әр клиентке бөлек алғашқы хабарлама мен қарсылыққа жауап жазады.",
+  "steps": [
+   "Компанияның нақты бір ерекшелігін немесе олқылығын тап.",
+   "3–4 сөйлемдік хат жаз: байқаған нәрсе, ұсыныс, бір жеңіл сұрақ.",
+   "Екі күннен кейінгі бір ғана еске салу хатын қос.",
+   "«Қымбат», «таргет істемейді», «кейін» дегенге жауап дайында."
+  ],
+  "limit": "Хатты өзі жібермейді. Бірдей хатты жаппай тарату WhatsApp пен Instagram аккаунтын бұғаттатуы мүмкін, сондықтан аз-аздан, жеке жазылады.",
+  "cmd": "Осы тізімдегі әр компанияға бөлек алғашқы хат жаз"
+ },
+ {
+  "id": "usynys-jasaushy",
+  "room": 0,
+  "name": "Ұсыныс жасаушы",
+  "ok": 1,
+  "does": "Клиентке арналған коммерциялық ұсыныс пен баға пакеттерін дайындайды.",
+  "steps": [
+   "Клиенттің нишасын, мақсатын, бюджетін сұра.",
+   "Мәселе, шешім, жұмыс тізімі, мерзім, баға ретімен жаз.",
+   "Үш пакет ұсын, қайсысы неге сай екенін түсіндір.",
+   "Жарнама бюджеті мен қызмет ақысын бөлек көрсет.",
+   "Құжат не слайд етіп шығар."
+  ],
+  "limit": "Нәтижеге кепілдік пен ойдан шығарылған кейс жазбайды. Кейстеріңізді өзіңіз бересіз.",
+  "cmd": "Сұлулық салонына таргет бойынша коммерциялық ұсыныс жаса"
+ },
+ {
+  "id": "esepshi",
+  "room": 0,
+  "name": "Есепші",
+  "ok": 1,
+  "does": "Клиентке апталық есеп жасайды: не жұмсалды, не келді, әрі қарай не істейміз.",
+  "steps": [
+   "Скриннен не кестеден шығын, көрсетілім, клик, лид санын ал.",
+   "CPM, CTR, CPC және лид бағасын есепте, қосындыны тексер.",
+   "Алдыңғы кезеңмен салыстыр.",
+   "Клиент түсінетін тілде қорытынды мен келесі үш қадамды жаз.",
+   "Сұраса, Google Sheets кестесіне енгіз."
+  ],
+  "limit": "Meta қосылмаса, сандарды сізден скрин немесе файл түрінде алады.",
+  "cmd": "Мына скриндерден клиентке апталық есеп жаса"
+ },
+ {
+  "id": "strateg",
+  "room": 1,
+  "name": "Стратег",
+  "ok": 1,
+  "does": "Жарнаманың толық жоспарын құрады: мақсат, аудитория, бюджет, тест.",
+  "steps": [
+   "Өнім, баға, қала, күндік бюджет, өтініш қайда түсетінін сұра.",
+   "Мақсатты таңда: хабарлама, лид-форма, сайт не қамту.",
+   "Шағын бюджетке 1 кампания, 1–2 топ, 2–3 креатив ұсын.",
+   "Рұқсат етілген лид бағасын өнімнің пайдасынан есепте.",
+   "Тест мерзімін және қай сан шықса не істейтінін алдын ала жаз."
+  ],
+  "limit": "Лид бағасы болжам ғана, нақтысын тест көрсетеді.",
+  "cmd": "Менің өніміме Instagram таргет стратегиясын құр"
+ },
+ {
+  "id": "analitik",
+  "room": 1,
+  "name": "Аналитик",
+  "ok": 1,
+  "does": "Ads Manager скринін оқып, ақша қай жерде жоғалып жатқанын айтады.",
+  "steps": [
+   "Скриндегі сандарды оқып, анық көрінбегенін бөлек айт.",
+   "Тізбекті тексер: CPM, CTR, клик, өтініш, сату.",
+   "Ең әлсіз буынды тап, дәлел санын көрсет.",
+   "Дерек аз болса, ерте қорытынды жасама.",
+   "Не өшіреміз, не қалдырамыз, не сынаймыз: үш нақты әрекет бер."
+  ],
+  "limit": "Кабинетке өзі кірмейді, скринге сүйенеді. Meta қосылса, тікелей оқиды.",
+  "cmd": "Кабинетімнің скрині осы, не істеу керегін айт"
+ },
+ {
+  "id": "basekeles",
+  "room": 1,
+  "name": "Бәсекелес барлаушы",
+  "ok": 1,
+  "does": "Бәсекелестердің жарнамасын талдап, сізге бос қалған идеяны табады.",
+  "steps": [
+   "3–5 бәсекелесті анықта.",
+   "Meta жарнама кітапханасындағы жарнамаларын қара не скринін сұра.",
+   "Оффер, алғашқы секунд, формат, шақыруды салыстыр.",
+   "Ұзақ жүріп тұрған жарнаманы белгіле.",
+   "Көшірмей, өзгеше үш бұрыш ұсын."
+  ],
+  "limit": "Браузер қосылмаса, жарнама кітапханасының скринін өзіңіз жібересіз. Бәсекелестің нақты нәтижесі көрінбейді.",
+  "cmd": "Менің нишамдағы бәсекелестердің жарнамасын талда"
+ },
+ {
+  "id": "tekserushi",
+  "room": 1,
+  "name": "Тексеруші",
+  "ok": 1,
+  "does": "Жарнаманы іске қоспай тұрып қате мен бұғат қаупін тексереді.",
+  "steps": [
+   "Мәтінді Meta ережесіне тексер: жеке қасиетке меңзеу, «дейін/кейін», кепілдік, тыйым салынған тауар.",
+   "Сілтеме, WhatsApp нөмірі, қала, жас, бюджет түрін тексер.",
+   "Күндік пен жалпы бюджет шатаспағанын қара.",
+   "Әр тармаққа «дұрыс» не «түзету керек» деп жауап бер."
+  ],
+  "limit": "Meta модерациясының шешіміне кепілдік бермейді.",
+  "cmd": "Жарнамамды қоспай тұрып тексеріп шық"
+ },
+ {
+  "id": "montajer",
+  "room": 2,
+  "name": "Монтажер",
+  "ok": 1,
+  "does": "Видеоны қияды, субтитр қосады, Reels пен Stories форматына келтіреді.",
+  "steps": [
+   "Видеоны кадрлап қара, сөзін мәтінге түсір.",
+   "Алғашқы 3 секундты бағала, күштірек бастау ұсын.",
+   "Үзілісті қысқарт, субтитр қос, 9:16 не 1:1 форматына шығар.",
+   "Бір видеодан бірнеше түрлі бастау жаса.",
+   "Дайын файлды көріп тексер, содан кейін жібер."
+  ],
+  "limit": "Қазақша сөзді тануда қате болуы мүмкін, субтитрді оқып шығыңыз. Жаңа түсірілім керек болса, сценарий береді.",
+  "cmd": "Мына видеоны 20 секундтық Reels қыл, субтитр қос"
+ },
+ {
+  "id": "kopiraiter",
+  "room": 2,
+  "name": "Копирайтер",
+  "ok": 1,
+  "does": "Қазақша және орысша жарнама мәтінін, оффер мен видео сценарийін жазады.",
+  "steps": [
+   "Өнім, клиент, басты қиындық пен дәлелді анықта.",
+   "Бес түрлі бұрыштан оффер жаз.",
+   "Әрқайсысына қысқа мәтін, тақырып, түйме ұсын.",
+   "Қазақшасын аудармай, өз алдына табиғи етіп жаз.",
+   "Видеоға 3 секундтық бастауымен сценарий бер."
+  ],
+  "limit": "Жеңілдік, пікір, сан сияқты деректі ойдан қоспайды.",
+  "cmd": "Өніміме 5 түрлі жарнама мәтінін жаз, қазақша және орысша"
+ },
+ {
+  "id": "dizainer",
+  "room": 2,
+  "name": "Дизайнер",
+  "ok": 1,
+  "does": "Баннер, карусель және қарапайым лендинг жасайды.",
+  "steps": [
+   "Бренд түсі, логотип, фото сұра.",
+   "Бір баннерге бір ой, бір шақыру қой.",
+   "1080×1350 және 1080×1920 өлшемінде жаса.",
+   "Телефон экранында оқылатынын тексер.",
+   "Салыстыруға екі-үш нұсқа бер."
+  ],
+  "limit": "Фотореалистік сурет салмайды, өніміңіздің нақты фотосы керек.",
+  "cmd": "Акцияма 3 баннер жаса"
+ },
+ {
+  "id": "iske-qosushy",
+  "room": 2,
+  "name": "Іске қосушы",
+  "ok": 0,
+  "does": "Кампанияны Meta кабинетіне салады, рұқсатыңыздан кейін ғана қосады.",
+  "steps": [
+   "Meta жарнама коннекторы қосулы ма, тексер. Қосылмаса, қолмен енгізуге қадамдап нұсқау бер.",
+   "Мақсат, аудитория, бюджет, креатив, мәтінді бір кестеге жинап, бекіттір.",
+   "Кампанияны паузада құр.",
+   "Күндік бюджет пен валютаны қайта көрсетіп, қосуға бөлек рұқсат ал.",
+   "Қосылған соң күйін оқып тексер."
+  ],
+  "limit": "Қазір кабинет қосылмаған. claude.ai коннекторларынан Meta жарнама коннекторын қосу керек. Оған дейін тек нұсқау береді.",
+  "cmd": "Дайын кампанияны кабинетке паузада сал"
+ }
+];
+const R=[['Клиент бөлімі','#f6dc97','#e9c873','#c9a75a'],['Кеңес бөлмесі','#f2c3bd','#e6aaa3','#c58880'],['Мамандар штабы','#cfe3ad','#b9d291','#93ad6c']];
+const P=(x,y,z=0)=>[(x-y)*32,(x+y)*16-z],pt=a=>a.map(p=>p.map(n=>+n.toFixed(1)).join()).join(' ');
+const poly=(a,f)=>`<polygon points="${pt(a)}" fill="${f}"/>`;
+const mix=(h,k)=>'#'+[1,3,5].map(i=>Math.round(parseInt(h.slice(i,i+2),16)*k).toString(16).padStart(2,'0')).join('');
+const box=(x,y,z,w,d,h,c)=>poly([P(x,y+d,z+h),P(x+w,y+d,z+h),P(x+w,y+d,z),P(x,y+d,z)],mix(c,.86))+poly([P(x+w,y,z+h),P(x+w,y+d,z+h),P(x+w,y+d,z),P(x+w,y,z)],mix(c,.68))+poly([P(x,y,z+h),P(x+w,y,z+h),P(x+w,y+d,z+h),P(x,y+d,z+h)],c);
+const plant=(x,y)=>box(x,y,0,.4,.4,10,'#b5652f')+box(x-.1,y-.1,10,.6,.6,12,'#3f9b47')+box(x+.05,y+.05,22,.3,.3,12,'#58b85a');
+const shirts=['#d8432f','#2f62c9','#e08a1e','#8a45b5'];
+let s=poly([P(-.6,6.4),P(26.6,6.4),P(26.6,7.8),P(-.6,7.8)],'#c93c2c')+poly([P(-.6,6.9),P(26.6,6.9),P(26.6,7.3),P(-.6,7.3)],'#e25a45');
+R.forEach(([n,c,c2,w],r)=>{const X=r*9;
+ s+=box(X-.2,-.2,-8,8.4,6.4,8,w)+poly([P(X,0),P(X+8,0),P(X+8,6),P(X,6)],c);
+ for(let i=0;i<8;i++)for(let j=0;j<6;j++)if((i+j)%2)s+=poly([P(X+i,j),P(X+i+1,j),P(X+i+1,j+1),P(X+i,j+1)],c2);
+ s+=box(X-.2,-.2,0,8.4,.2,48,w)+box(X-.2,0,0,.2,6,r?8:48,w);
+ [1,2.3,5.6,6.8].forEach((x,i)=>s+=poly([P(X+x,0,38),P(X+x+.8,0,38),P(X+x+.8,0,20),P(X+x,0,20)],['#fffdf4','#2f62c9','#fffdf4','#d8432f'][i])+poly([P(X+x+.15,0,33),P(X+x+.65,0,33),P(X+x+.65,0,30),P(X+x+.15,0,30)],'#58b85a'));
+ s+=box(X+3.7,0,0,1.3,.4,38,'#8a4f25');[8,18,28].forEach(z=>s+=poly([P(X+3.8,.4,z+7),P(X+4.9,.4,z+7),P(X+4.9,.4,z),P(X+3.8,.4,z)],['#d8432f','#e8b23a','#4a86d8'][z%3]));
+ s+=plant(X+.2,.3)+plant(X+7.3,.3);
+ const[a,b]=P(X+4.6,-.2,60);s+=`<rect x="${a-6}" y="${b-24}" width="${n.length*11+14}" height="28" fill="#0c2e22"/><text class="sign" x="${a+2}" y="${b-3}">${n}</text>`;
+ AG.filter(a=>a.room==r).map((a,i)=>({a,i,x:X+[1.5,5,1.5,5][i],y:[1.5,1.5,4,4][i]})).sort((p,q)=>p.x+p.y-q.x-q.y).forEach(({a,i,x,y})=>{
+  const[tx,ty]=P(x+.6,y,54),W=a.name.length*8.2+14;
+  s+=`<g class="ag" tabindex="0" role="button" aria-label="${a.name}" data-id="${a.id}">`
+  +box(x+.35,y-.35,0,.5,.35,10,'#3a3f55')+box(x+.28,y-.4,10,.64,.42,14,shirts[i])+box(x+.36,y-.36,24,.48,.36,12,'#f0c39a')+box(x+.32,y-.4,34,.56,.4,5,i%2?'#3a2415':'#17120f')
+  +box(x,y+.15,0,1.5,.8,16,'#9a5a2a')+box(x+.75,y+.4,16,.6,.12,14,'#20262b')+poly([P(x+.8,y+.52,28),P(x+1.3,y+.52,28),P(x+1.3,y+.52,19),P(x+.8,y+.52,19)],a.ok?'#6fe08a':'#ff6a3d')
+  +`<rect class="tag" x="${tx-W/2}" y="${ty-15}" width="${W}" height="20"/><text x="${tx}" y="${ty}">${a.name}</text></g>`});
+ s+=plant(X+.2,5.4);
+});
+const $=i=>document.getElementById(i);
+$('map').innerHTML=s;
+$('list').innerHTML=R.map((r,i)=>`<div><h2>${r[0]}</h2>${AG.filter(a=>a.room==i).map(a=>`<button data-id="${a.id}">${a.name}${a.ok?'':' (Meta керек)'}</button>`).join('')}</div>`).join('');
+const show=id=>{const a=AG.find(q=>q.id==id);
+ $('card').innerHTML=`<div><h2>${a.name}</h2><p>${a.does}</p><p><b>${a.ok?'Қазір жұмысқа дайын':'Meta кабинеті қосылғанша күтіп тұр'}</b></p><h3>Нені білген жөн</h3><p>${a.limit}</p></div><div><div class="cmd"><p id="cmd">/${a.id} ${a.cmd}</p><button id="copy">Команданы көшіру</button></div></div><div><h3>Қалай жұмыс істейді</h3><ol>${a.steps.map(t=>`<li>${t}</li>`).join('')}</ol></div>`;
+ document.querySelectorAll('[data-id]').forEach(e=>{const on=e.dataset.id==id;e.classList.toggle('on',on);e.setAttribute('aria-pressed',on)});
+ $('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('cmd').textContent);$('copy').textContent='Көшірілді'}catch{getSelection().selectAllChildren($('cmd'));$('copy').textContent='Мәтін белгіленді, өзіңіз көшіріңіз'}}};
+document.addEventListener('click',e=>{const t=e.target.closest('[data-id]');if(t){show(t.dataset.id);if(t.closest('#list'))$('card').scrollIntoView({block:'center'})}});
+$('map').addEventListener('keydown',e=>{const t=e.target.closest('.ag');if(t&&(e.key=='Enter'||e.key==' ')){e.preventDefault();show(t.dataset.id)}});
+show('strateg');
+}</script></body></html>
