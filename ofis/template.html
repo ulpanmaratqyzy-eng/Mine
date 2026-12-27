@@ -46,7 +46,7 @@ R.forEach(([n,c,c2,w],r)=>{const X=r*9;
  [1,2.3,5.6,6.8].forEach((x,i)=>s+=poly([P(X+x,0,38),P(X+x+.8,0,38),P(X+x+.8,0,20),P(X+x,0,20)],['#fffdf4','#2f62c9','#fffdf4','#d8432f'][i])+poly([P(X+x+.15,0,33),P(X+x+.65,0,33),P(X+x+.65,0,30),P(X+x+.15,0,30)],'#58b85a'));
  s+=box(X+3.7,0,0,1.3,.4,38,'#8a4f25');[8,18,28].forEach(z=>s+=poly([P(X+3.8,.4,z+7),P(X+4.9,.4,z+7),P(X+4.9,.4,z),P(X+3.8,.4,z)],['#d8432f','#e8b23a','#4a86d8'][z%3]));
  s+=plant(X+.2,.3)+plant(X+7.3,.3);
- const[a,b]=P(X+4.6,-.2,60);s+=`<rect x="${a-6}" y="${b-24}" width="${n.length*11+14}" height="28" fill="#0c2e22"/><text class="sign" x="${a+2}" y="${b-3}">${n}</text>`;
+ const[a,b]=P(X+3.4,-.2,60);s+=`<rect x="${a-6}" y="${b-24}" width="${n.length*11+14}" height="28" fill="#0c2e22"/><text class="sign" x="${a+2}" y="${b-3}">${n}</text>`;
  AG.filter(a=>a.room==r).map((a,i)=>({a,i,x:X+[1.5,5,1.5,5][i],y:[1.5,1.5,4,4][i]})).sort((p,q)=>p.x+p.y-q.x-q.y).forEach(({a,i,x,y})=>{
   const[tx,ty]=P(x+.6,y,54),W=a.name.length*8.2+14;
   s+=`<g class="ag" tabindex="0" role="button" aria-label="${a.name}" data-id="${a.id}">`
