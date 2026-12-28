@@ -1,0 +1,64 @@
+<!DOCTYPE html><meta charset="utf-8"><link rel="stylesheet" href="base.css"><script src="parts.js"></script><script src="vo.js"></script>
+<style>
+:root{--r:#e3182d;--b:#0a5fd6;--n:#0b1f45;--y:#ffd21f}
+.b{height:1920px;padding:0;display:block;background:#0b1f45;color:#fff}.a{position:absolute}.sc{position:absolute;inset:0;overflow:hidden;visibility:hidden}
+.bg{position:absolute;inset:0;background-size:cover;background-position:50% 0}
+.sh{position:absolute;left:0;right:0;bottom:0;height:1000px;background:linear-gradient(#0b1f4500,#0b1f45f2 62%)}
+#cap{left:60px;right:60px;bottom:400px;text-align:center;font-weight:900;font-size:78px;line-height:1.14;letter-spacing:-.01em;z-index:50;text-wrap:balance}
+#cap span{display:inline-block;padding:0 .12em;border-radius:.14em;text-shadow:0 4px 18px #000a}
+#cap span.on{background:var(--r);text-shadow:none}
+.tag{font-weight:900;font-size:62px;background:var(--y);color:var(--n);padding:22px 36px;border-radius:20px;white-space:nowrap}
+.cta{display:inline-block;font-size:58px;padding:38px 56px;border-radius:26px;background:var(--r);color:#fff}
+.chip{background:#fff;color:var(--n);border-radius:24px;height:118px;display:flex;align-items:center;gap:30px;padding:0 36px;font-weight:800;font-size:54px;width:940px;left:70px}
+.chip s{width:64px;height:64px;border:8px solid var(--r);border-radius:16px;flex:none;display:grid;place-items:center;text-decoration:none}
+.stp{left:70px;top:290px;display:flex;align-items:center;gap:30px}
+.stp b{font:900 200px/1 GolosText;width:240px;height:240px;display:grid;place-items:center;background:var(--r);border-radius:44px}
+.lg{left:0;right:0;top:270px;text-align:center}.lg .logo{font-size:104px}
+.ce{left:0;right:0;top:1330px;text-align:center}
+</style><body><div class="b" id="R"></div><script>
+const V=+new URLSearchParams(location.search).get('v'),R=document.getElementById('R'),Q=VO[V];
+const $=s=>R.querySelector(s),$$=s=>[...R.querySelectorAll(s)];
+const c=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),p=(t,a,d)=>c((t-a)/d),out=x=>1-Math.pow(1-x,3),back=x=>1+2.7*Math.pow(x-1,3)+1.7*Math.pow(x-1,2);
+
+const show=(e,on)=>e.style.visibility=on?'visible':'hidden';
+const pop=(e,t,a,x='')=>{const k=p(t,a,.32);e.style.opacity=c(k*4);e.style.transform=`${x} scale(${.6+.4*back(k)})`};
+const slide=(e,t,a,d)=>{const k=out(p(t,a,.35));e.style.opacity=c(k*3);e.style.transform=`translateX(${(1-k)*d}px)`};
+const chunks=[];Q.lines.forEach(l=>{const n=l.length>5?Math.ceil(l.length/4):1,m=Math.ceil(l.length/n);for(let i=0;i<l.length;i+=m)chunks.push(l.slice(i,i+m))});
+const cap=(t,hide)=>{const el=$('#cap');const k=chunks.findIndex((x,i)=>t>=x[0][0]-.08&&(i==chunks.length-1||t<chunks[i+1][0][0]-.08));
+ if(k<0||hide||t>chunks[k].at(-1)[1]+.18){el.innerHTML='';return}
+ const ch=chunks[k];el.innerHTML=ch.map((w,i)=>{const e=i==ch.length-1?w[1]+.1:ch[i+1][0]-.03;return `<span class="${t>=w[0]-.03&&t<e?'on':''}">${w[2]}</span>`}).join(' ')};
+const kb=(id,t,a,d,z0,z1)=>{const e=$('#'+id+' .bg');e.style.transformOrigin='50% 30%';e.style.transform=`scale(${z0+(z1-z0)*p(t,a,d)})`};
+const sc=(id,f,x='')=>`<div class="sc" id="${id}"><div class="bg" style="background-image:url(foto/${f}.png)"></div><div class="sh"></div>${x}</div>`;
+const num=(n,t)=>`<div class="a stp"><b>${n}</b><span class="tag">${t}</span></div>`;
+const LG=`<div class="a lg">${LOGO('w')}</div>`;
+const T='<svg width="42" height="42" viewBox="0 0 28 28"><path d="M3 15l7 8L25 5" stroke="#fff" stroke-width="6" fill="none"/></svg>';
+let seek;const s=Q.start;
+if(V==3){
+ R.innerHTML=sc('s0','smile','<div class="a tag" style="left:70px;top:270px">Мұғалімдерге</div>')+sc('s1','tired')+sc('s2','phone',num(1,'Тақырып'))+sc('s3','pair',num(2,'Рәсімдеу'))+
+ `<div class="sc" id="s4" style="background:linear-gradient(#0a5fd6,#0b1f45)">${num(3,'Жариялау')}<div class="a" id="cv" style="left:170px;top:680px">${COVER}</div><div class="a" id="ct" style="left:520px;top:940px">${CERT}</div></div>
+ <div class="sc" id="s5" style="background:#e9eef6"><div class="a" id="ls" style="left:50px;top:330px;width:980px;background:#fff;padding:44px 40px 60px;box-shadow:0 20px 60px #0b1f4544"><img src="foto/list-head.png" style="width:100%;display:block"><div style="font:700 54px/1 GolosText;color:#8793a8;margin:22px 0 22px 34px">...</div><div style="position:relative"><img src="foto/list-row.png" style="width:100%;display:block"><svg class="a" style="left:-22px;top:-30px;overflow:visible" width="620" height="116" viewBox="0 0 560 104" preserveAspectRatio="none"><path id="rg" pathLength="1" stroke-dasharray="1" d="M40 18C160 0 430-4 520 16c60 14 50 66-20 76C390 108 130 108 40 92-20 78-10 26 70 10" fill="none" stroke="#e3182d" stroke-width="9" stroke-linecap="round"/></svg></div></div><div class="a" id="lt" style="left:70px;top:790px;width:940px;color:#0b1f45;font-weight:900;font-size:96px;line-height:1.04">Ресми тізімде: №31<div style="font-weight:600;font-size:40px;line-height:1.3;margin-top:22px;color:#42557a">Ы. Алтынсарин атындағы Ұлттық білім академиясы, 29.05.2026</div></div><div class="a" style="left:375px;top:1190px">${COVER}</div></div>`+
+ sc('s6','smile',LG+'<div class="a ce"><span class="cta">Тақырыбыңызды жазыңыз</span></div>')+'<div class="a" id="cap"></div>';
+ const X=[0,s[1]-.1,s[2]-.1,s[3]-.1,s[4]-.1,s[5]-.1,s[6]-.15,99];
+ seek=t=>{X.slice(0,7).forEach((a,i)=>show($('#s'+i),t>=a&&t<X[i+1]));
+  kb('s0',t,0,2.5,1,1.14);kb('s1',t,X[1],2.9,1.12,1.02);kb('s2',t,X[2],2.2,1.02,1.12);kb('s3',t,X[3],2.4,1.12,1.02);kb('s6',t,X[6],3.2,1.02,1.08);
+  [2,3,4].forEach(i=>slide($(`#s${i} .stp`),t,X[i],-500));
+  pop($('#cv'),t,X[4]+.35,'rotate(-6deg) scale(1.35)');pop($('#ct'),t,X[4]+2.6,'rotate(5deg) scale(1.12)');
+  $('#ls').style.transform=`translateY(${(1-out(p(t,X[5],.35)))*-600}px) rotate(-1.5deg)`;$('#rg').style.strokeDashoffset=1-p(t,X[5]+.5,.6);pop($('#lt'),t,X[5]+.9);
+  $('#s6 .cta').style.transform=`scale(${1+.05*Math.max(0,Math.sin((t-X[6])*6))})`;
+  cap(t,t>=X[5]&&t<X[6]||t>=X[6])};
+}else{
+ const rows=['Мақала','Конференция','Қазылар алқасы','Педагог байқауы','Оқушы байқауы'],at=[s[1],s[2],s[3],s[4],s[4]+1.45];
+ R.innerHTML=sc('s0','pair')+sc('s1','tired')+sc('s2','senior')+sc('s3','man',LG+'<div class="a ce"><span class="cta">Жазыңыз, көмектесеміз</span></div>')+
+ '<h1 class="a" id="hk" style="left:70px;top:270px;width:940px;font-size:104px;text-shadow:0 6px 30px #0b1f45">Портфолиоңызда не жетіспейді?</h1>'+rows.map((r,i)=>`<div class="a chip" style="top:${850+i*134}px"><s></s>${r}</div>`).join('')+'<div class="a" id="cap"></div>';
+ const X=[0,s[5]-.1,s[6]-.1,s[7]-.1,99],ch=$$('.chip');
+ seek=t=>{X.slice(0,4).forEach((a,i)=>show($('#s'+i),t>=a&&t<X[i+1]));
+  kb('s0',t,0,8.4,1.02,1.16);kb('s1',t,X[1],2.6,1.12,1.02);kb('s2',t,X[2],3,1,1.1);kb('s3',t,X[3],5,1,1.08);
+  show($('#hk'),t<X[1]);
+  ch.forEach((e,i)=>{const first=t<X[1],on=(first&&t>=at[i]-.05)||(t>=X[2]&&t<X[3]),q=e.querySelector('s');show(e,on);
+   const k=first?0:p(t,X[2]+.35+i*.3,.2);slide(e,t,first?at[i]-.05:X[2],first?900:0);
+   q.style.background=k>0?'#12a150':'none';q.style.borderColor=k>0?'#12a150':'#e3182d';q.innerHTML=k>0?T:'';q.style.transform=`scale(${k>0?.6+.4*back(k):1})`});
+  $('#s3 .cta').style.transform=`scale(${1+.05*Math.max(0,Math.sin((t-X[3])*6))})`;
+  cap(t,t<X[1]||(t>=X[2]&&t<X[3]));$('#cap').style.bottom=t>=X[3]?'640px':'400px'};
+}
+window.seek=seek;window.DUR=Q.dur;
+</script>

@@ -1,0 +1,61 @@
+<!DOCTYPE html><meta charset="utf-8"><link rel="stylesheet" href="base.css"><script src="parts.js"></script>
+<style>
+:root{--r:#e3182d;--b:#0a5fd6;--n:#0b1f45;--y:#ffd21f}
+.b{padding:0;display:block;color:var(--n);background:#fff}.st .b{padding:0}
+.in{position:absolute;inset:0;--t:0px;--k:0px}.st .in{inset:250px 0 330px}
+.a{position:absolute}
+h1{font-size:92px;line-height:1.02}
+h1:has(mark){line-height:1.15}h1{z-index:3}h1 mark{background:var(--y);color:inherit;padding:0 .14em;margin-left:-.06em;border-radius:.1em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.bar{position:absolute;left:0;right:0;bottom:0;height:150px;display:flex;align-items:center;justify-content:space-between;padding:0 56px;z-index:9}
+.st .bar[style*='#fff']:after{content:'';position:absolute;left:0;right:0;top:100%;height:340px;background:#fff}
+.bar .cta{font-size:42px;padding:26px 40px;border-radius:20px;background:var(--r);color:#fff}
+.ck{display:flex;align-items:center;gap:20px;font-weight:700;font-size:40px;line-height:1.12}
+.ck i{flex:none;width:54px;height:54px;border-radius:50%;background:#12a150;display:grid;place-items:center}
+.cover,.cert{flex:none}
+.ph{position:absolute;background-size:cover}
+.pill{display:inline-block;font-weight:800;font-size:34px;padding:14px 26px;border-radius:14px;background:var(--b);color:#fff}
+</style><body><script>
+const T='<svg width="32" height="32" viewBox="0 0 28 28"><path d="M4 15l7 7L24 6" stroke="#fff" stroke-width="5" fill="none"/></svg>';
+const ck=(t,s='')=>`<div class="ck" style="${s}"><i>${T}</i><span>${t}</span></div>`;
+const bar=(c,bg='#fff')=>`<div class="bar" style="background:${bg}">${LOGO('w')}<span class="cta">${c}</span></div>`;
+const st=!!new URLSearchParams(location.search).get('s');
+const rows=['Журналда мақала','Конференцияда баяндама','Қазылар алқасына қатысу','Педагог байқауы','Оқушы байқауы'];
+const B={
+// 1. Мақала: мұғалім + журнал + сертификат
+1:()=>`<div class="b" style="background:linear-gradient(#dcebff,#9cc6ff)"><div class="in">
+<h1 class="a" style="left:56px;top:56px;width:980px;font-size:100px">Мақалаңыз <mark>журналға</mark> шығады</h1>
+<img class="a" src="foto/smile_cut.png" style="right:-90px;bottom:0;height:${st?960:930}px">
+<div class="a" style="left:56px;top:330px;display:grid;gap:24px;width:500px">${ck('Тақырып таңдауға көмек')}${ck('Мақаланы рәсімдеу')}${ck('Сертификат')}</div>
+<div class="a" style="left:60px;bottom:200px;transform:rotate(-5deg)">${COVER}</div><div class="a" style="left:270px;bottom:180px;transform:rotate(4deg)">${CERT}</div>
+${bar('Тақырыбыңызды жазыңыз')}</div></div>`,
+// 2. Бес бағыт
+2:()=>`<div class="b" style="background:var(--b);color:#fff"><div class="in">
+<span class="pill a" style="left:56px;top:56px;background:var(--y);color:var(--n)">Мұғалімдер мен тәрбиешілерге</span>
+<h1 class="a" style="left:56px;top:150px;width:980px;font-size:98px">Аттестацияға дайындалуға көмектесеміз</h1>
+<img class="a" src="foto/senior_cut.png" style="right:-190px;bottom:0;height:${st?1000:960}px">
+<div class="a" style="left:56px;bottom:190px;width:560px;background:#fff;color:var(--n);border-radius:26px;padding:34px 32px;display:grid;gap:26px;box-shadow:0 24px 50px #0004">${rows.map(r=>ck(r,'font-size:36px')).join('')}</div>
+${bar('Толық ақпарат алу')}</div></div>`,
+// 3. Уақыт жоқ
+3:()=>`<div class="b" style="background:linear-gradient(#0b1f45 20%,#3b6fc0 60%,#0b1f45 75%)"><div class="a" style="left:0;right:0;top:${st?450:200}px;height:${st?980:980}px;overflow:hidden"><img src="foto/tired_cut.png" style="position:absolute;left:${st?130:160}px;top:0;width:${st?820:770}px"></div><div class="in">
+<h1 class="a" style="left:56px;top:56px;width:980px;color:#fff;font-size:104px">Мақала жазуға уақыт жоқ па?</h1>
+<div class="a" style="left:40px;right:40px;bottom:170px;background:#fff;border-radius:30px;padding:40px 40px 40px 330px;min-height:330px;box-shadow:0 20px 50px #0006"><div class="a" style="left:34px;bottom:34px;transform:rotate(-5deg) scale(.78);transform-origin:left bottom">${COVER}</div><div style="font-weight:900;font-size:56px;line-height:1.06">Тақырыбыңызды жіберіңіз</div><p class="sub" style="font-size:37px;margin-top:18px;font-weight:600">Рәсімдеуге көмектесіп, «Білім айнасы» журналына шығарамыз.</p></div>
+${bar('Көмек керек','var(--n)')}</div></div>`,
+// 4. Үш қадам
+4:()=>`<div class="b" style="background:#fff3d6"><div class="in">
+<h1 class="a" style="left:56px;top:56px;width:980px;font-size:112px">Мақала<br><span style="color:var(--r)">3 қадамда</span></h1>
+<img class="a" src="foto/phone_cut.png" style="right:-110px;bottom:0;height:${st?1010:980}px">
+<div class="a" style="left:56px;top:340px;display:grid;gap:26px;width:560px">${['Тақырыбыңызды жібересіз','Мақаланы бірге рәсімдейміз','Журнал мен сертификат аласыз'].map((x,i)=>`<div style="background:#fff;border-radius:26px;padding:28px 30px;display:flex;gap:26px;align-items:center;box-shadow:0 12px 30px #8a5a0033"><b style="font:900 110px/.9 GolosText;color:var(--r);width:78px;text-align:center">${i+1}</b><span style="font-weight:800;font-size:43px;line-height:1.08">${x}</span></div>`).join('')}</div>
+${bar('1-қадамды бастау')}</div></div>`,
+// 5. Ресми тізім
+5:()=>`<div class="b" style="background:#e9eef6"><div class="in">
+<h1 class="a" style="left:56px;top:56px;width:980px;font-size:88px">Мақала шығарар алдында <mark>тізімді тексеріңіз</mark></h1>
+<img class="a" src="foto/man_cut.png" style="right:-190px;bottom:0;height:${st?780:740}px">
+<div class="a" style="left:56px;top:400px;width:900px;background:#fff;padding:34px 34px 40px;box-shadow:0 20px 50px #0b1f4544;transform:rotate(-2deg)"><img src="foto/list-head.png" style="width:100%;display:block"><div style="font:700 40px/1 GolosText;color:#8793a8;margin:0 0 34px 30px">...</div><div style="position:relative"><img src="foto/list-row.png" style="width:100%;display:block"><svg class="a" style="left:-22px;top:-26px;overflow:visible" width="560" height="104" viewBox="0 0 560 104" preserveAspectRatio="none"><path d="M40 18C160 0 430-4 520 16c60 14 50 66-20 76C390 108 130 108 40 92-20 78-10 26 70 10" fill="none" stroke="#e3182d" stroke-width="8" stroke-linecap="round"/></svg></div></div>
+<div class="a" style="left:56px;bottom:200px;width:520px;background:var(--n);color:#fff;border-radius:26px;padding:34px"><div style="font-weight:900;font-size:58px;line-height:1.04">«Білім айнасы» тізімде бар: №31</div><p style="font-size:30px;line-height:1.3;margin-top:18px;color:#cfdcf5">Ы. Алтынсарин атындағы Ұлттық білім академиясы, 29.05.2026</p></div>
+${bar('Мақала жіберу')}</div></div>`,
+// 6. Қайсысы жетіспейді
+6:()=>`<div class="b" style="background:linear-gradient(#cfe2ff,#6fa3ee 36%,#0b1f45 56%)">${st?'<div class="ph" style="left:0;right:0;top:0;height:1000px;background-image:url(foto/pair.png);background-position:50% 20%"></div>':'<img class="a" src="foto/pair_cut.png" style="left:320px;top:-125px;width:760px">'}<div class="a" style="left:0;right:0;top:${st?620:400}px;bottom:0;background:linear-gradient(#0b1f4500,#0b1f45 ${st?320:150}px)"></div><div class="in">
+<div class="a" style="left:56px;right:56px;bottom:170px;color:#fff"><h1 style="font-size:88px">Портфолиоңызда қайсысы жетіспейді?</h1><div style="display:grid;gap:14px;margin-top:32px">${rows.map((r,i)=>`<div style="background:#fff;color:var(--n);border-radius:18px;height:86px;display:flex;align-items:center;gap:26px;padding:0 28px;font-weight:800;font-size:42px"><s style="width:48px;height:48px;border:6px solid var(--r);border-radius:12px;flex:none"></s>${r}</div>`).join('')}</div></div>
+${bar('Жазыңыз, көмектесеміз','var(--n)')}</div></div>`};
+const q=new URLSearchParams(location.search);if(st)document.body.className='st';document.body.innerHTML=B[q.get('b')]();
+</script>
